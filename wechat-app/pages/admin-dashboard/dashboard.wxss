@@ -1,0 +1,89 @@
+.container {
+  padding: 30rpx;
+  background-color: #0f172a;
+  min-height: 100vh;
+}
+
+.header {
+  margin-bottom: 40rpx;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #ec4899;
+}
+
+.card {
+  background-color: #1e293b;
+  border-radius: 24rpx;
+  border: 1rpx solid #334155;
+  padding: 30rpx;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20rpx;
+  margin-bottom: 40rpx;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx;
+}
+
+.stat-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 10rpx;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 1rpx;
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 35rpx 0;
+  border-bottom: 1rpx solid #334155;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+}
+
+.menu-icon {
+  font-size: 40rpx;
+  margin-right: 25rpx;
+}
+
+.menu-text {
+  font-size: 30rpx;
+  color: #f1f5f9;
+  font-weight: 500;
+}
+
+.menu-arrow {
+  color: #475569;
+  font-size: 32rpx;
+}

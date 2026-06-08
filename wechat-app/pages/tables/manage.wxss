@@ -1,0 +1,36 @@
+.container { padding: 30rpx; background: #0f172a; min-height: 100vh; }
+.header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40rpx; }
+.title { font-size: 36rpx; font-weight: bold; color: #ec4899; }
+.header-btns { display: flex; flex-direction: column; gap: 15rpx; align-items: flex-end; }
+
+.reset-btn { background: #7f1d1d; color: #fff; font-size: 20rpx; padding: 5rpx 20rpx; height: 50rpx; line-height: 50rpx; border-radius: 25rpx; margin: 0; }
+.add-btn { background: #ec4899; color: #fff; font-size: 24rpx; padding: 10rpx 30rpx; height: 70rpx; line-height: 70rpx; border-radius: 35rpx; margin: 0; }
+
+.table-card { margin-bottom: 25rpx; padding: 30rpx; }
+.table-main { display: flex; justify-content: space-between; margin-bottom: 25rpx; }
+.table-id { color: #ec4899; font-size: 40rpx; font-weight: bold; display: block; }
+.table-name { color: #fff; font-size: 30rpx; display: block; margin: 10rpx 0; }
+.table-capacity { color: #94a3b8; font-size: 24rpx; }
+
+.table-owner { text-align: right; }
+.owner-label { color: #64748b; font-size: 20rpx; display: block; margin-bottom: 5rpx; }
+.owner-name { color: #f59e0b; font-size: 26rpx; font-weight: 500; }
+.owner-name.clickable { text-decoration: underline; }
+
+.table-actions { display: flex; gap: 20rpx; }
+.action-btn { flex: 1; font-size: 24rpx; height: 60rpx; line-height: 60rpx; margin: 0; }
+.action-btn.manage { background: #ec4899; color: #fff; }
+.action-btn.edit { background: #334155; color: #fff; }
+.action-btn.delete { background: #7f1d1d; color: #fff; }
+
+.modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; z-index: 100; }
+.modal-content { width: 85%; padding: 40rpx; }
+.modal-title { font-size: 32rpx; color: #fff; text-align: center; display: block; margin-bottom: 40rpx; }
+.form-item { margin-bottom: 30rpx; }
+.form-label { color: #94a3b8; font-size: 24rpx; margin-bottom: 10rpx; display: block; }
+.modal-input { background: #0f172a; border: 1rpx solid #334155; padding: 20rpx; border-radius: 12rpx; color: #fff; font-size: 28rpx; }
+
+.modal-btns { display: flex; gap: 20rpx; margin-top: 20rpx; }
+.modal-btn { flex: 1; font-size: 28rpx; }
+.modal-btn.cancel { background: #334155; color: #fff; }
+.modal-btn.confirm { background: #ec4899; color: #fff; }

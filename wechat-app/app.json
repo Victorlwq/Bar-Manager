@@ -1,0 +1,53 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/register/register",
+    "pages/tables/list",
+    "pages/table-detail/detail",
+    "pages/profile/profile",
+    "pages/profile/view",
+    "pages/profile-edit/edit",
+    "pages/marketing-dashboard/dashboard",
+    "pages/marketing-players/players",
+    "pages/marketing-virtual/virtual",
+    "pages/marketing-performance/performance",
+    "pages/marketing-list/list",
+    "pages/marketing-verify/verify",
+    "pages/admin-dashboard/dashboard",
+    "pages/admin-groups/groups",
+    "pages/admin-users/users",
+    "pages/admin-settings/settings",
+    "pages/admin-logs/logs",
+    "pages/messages/messages",
+    "pages/tables/manage"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#0f172a",
+    "navigationBarTitleText": "喝了么",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#94a3b8",
+    "selectedColor": "#ec4899",
+    "backgroundColor": "#0f172a",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/tables/list",
+        "text": "台位"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人主页 - 喝了么</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; }
+        .aspect-portrait { aspect-ratio: 3 / 4; }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+    <div class="relative h-64 bg-slate-800">
+        <!-- 背景优先显示相册第一张图 -->
+        <img th:if="${!user.album.empty}" th:src="${user.album[0]}" 
+             class="w-full h-full object-cover opacity-50 blur-sm">
+        <a th:href="${isOwn ? '/home' : (fromTableId != null ? '/tables/t/' + fromTableId + '?groupId=' + groupId : (groupId != null ? '/tables?groupId=' + groupId : '/tables'))}" class="absolute top-4 left-4 w-10 h-10 bg-black/50 rounded-full flex items-center justify-center z-20">←</a>
+        
+        <div class="absolute -bottom-12 left-6 flex items-end gap-4">
+            <div class="relative">
+                <img th:src="${user.photoPath != null ? user.photoPath : 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + user.nickname}" 
+                     class="w-24 h-24 rounded-2xl border-4 border-slate-900 shadow-xl object-cover">
+                <!-- 性别图标 -->
+                <div th:if="${user.gender != null}" class="absolute -top-1 -right-1 w-7 h-7 rounded-full flex items-center justify-center text-xs border-4 border-slate-900 shadow-lg z-10"
+                     th:classappend="${user.gender == 'MALE' ? 'bg-blue-500 text-white' : 'bg-pink-500 text-white'}">
+                    <span th:text="${user.gender == 'MALE' ? '♂️' : '♀️'}"></span>
+                </div>
+            </div>
+            <div class="pb-2">
+                <div class="flex items-center gap-2">
+                    <h1 class="text-2xl font-bold" th:text="${user.nickname}">小酒窝</h1>
+                    <span th:if="${user.role.name() == 'MARKETER'}" class="text-[8px] px-1.5 py-0.5 bg-yellow-500/20 text-yellow-500 rounded border border-yellow-500/20 uppercase font-black">营销</span>
+                    <span th:if="${user.role.name() == 'ADMIN'}" class="text-[8px] px-1.5 py-0.5 bg-red-500/20 text-red-500 rounded border border-red-500/20 uppercase font-black">管理员</span>
+                    <a th:if="${isOwn}" th:href="@{/profile/edit}" class="text-[10px] px-2 py-0.5 bg-slate-800 rounded-full border border-slate-700 text-slate-400">编辑资料</a>
+                </div>
+                <p class="text-slate-400 text-sm" th:text="${user.age + '岁 · ' + (currentTableName != null ? '在座 ' + currentTableName : '离线')}">22岁 · 在座</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Album Section -->
+    <div class="mt-20 px-6">
+        <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+            <span>个人相册</span>
+            <span class="text-xs font-normal text-slate-500" th:text="${user.album.size() + '/3'}">3/3</span>
+        </h3>
+        
+        <div class="grid grid-cols-3 gap-2">
+            <div th:each="photo : ${user.album}" class="relative aspect-portrait overflow-hidden rounded-xl bg-slate-900 border border-slate-800">
+                <img th:src="${photo}" class="w-full h-full object-cover cursor-pointer hover:scale-110 transition duration-500" 
+                     th:attr="onclick=|openFullImage('${photo}', '${user.nickname}')|">
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Section -->
+    <div class="mt-8 px-6 space-y-6">
+        <!-- WeChat Info Section -->
+        <div th:if="${!isOwn}" class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+            <div class="bg-slate-800/50 p-4 border-b border-slate-800 flex justify-between items-center">
+                <h4 class="text-sm font-bold text-pink-500 flex items-center gap-2">
+                    <span>💬 微信联系方式</span>
+                </h4>
+                <div th:if="${canSeeWechat}" class="text-[10px] text-slate-500" th:text="${'微信号: ' + (user.wechatId != null ? user.wechatId : '未设置')}">微信号: admin</div>
+            </div>
+            
+            <div th:if="${canSeeWechat}" class="p-6 flex flex-col items-center gap-4">
+                <div th:if="${user.wechatQrCode != null}" class="relative group">
+                    <img th:src="${user.wechatQrCode}" class="w-48 h-48 rounded-xl border-4 border-slate-800 shadow-2xl">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity rounded-xl">
+                        <span class="text-xs text-white font-bold">扫码加微信</span>
+                    </div>
+                </div>
+                <div th:if="${user.wechatQrCode == null}" class="w-48 h-48 bg-slate-800/50 rounded-xl border border-dashed border-slate-700 flex items-center justify-center text-slate-600 text-xs text-center p-4">
+                    该用户尚未上传二维码
+                </div>
+                <p class="text-[10px] text-slate-500 text-center px-4">添加微信请备注“喝了么”及您的昵称。</p>
+            </div>
+            
+            <!-- Hidden state for unverified users -->
+            <div th:if="${!canSeeWechat}" class="p-8 flex flex-col items-center gap-4 text-center">
+                <div class="w-20 h-20 bg-slate-800 rounded-full flex items-center justify-center text-3xl mb-2 opacity-50">🔒</div>
+                <h5 class="text-sm font-bold text-slate-300">联系方式已隐藏</h5>
+                <p class="text-[10px] text-slate-500 max-w-[200px]" th:text="${currentUser == null ? '请先登录并验证营销提供的验证码入场后，方可查看该用户的微信联系方式。' : '您需要输入营销提供的验证码入场后，方可查看该用户的微信联系方式。'}"></p>
+                <a th:if="${currentUser != null}" th:href="@{/home}" class="mt-2 px-6 py-2 bg-pink-600 text-white rounded-full font-bold text-xs shadow-lg shadow-pink-600/20">去验证入场</a>
+                <a th:if="${currentUser == null}" th:href="@{/login}" class="mt-2 px-6 py-2 bg-pink-600 text-white rounded-full font-bold text-xs shadow-lg shadow-pink-600/20">立即登录</a>
+            </div>
+        </div>
+
+        <!-- Own WeChat Preview for clarity -->
+        <div th:if="${isOwn}" class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden opacity-80">
+            <div class="bg-slate-800/50 p-4 border-b border-slate-800 flex justify-between items-center">
+                <h4 class="text-sm font-bold text-slate-400">我的微信 (预览)</h4>
+                <span class="text-[10px] text-slate-500" th:text="${'微信号: ' + (user.wechatId != null ? user.wechatId : '未设置')}"></span>
+            </div>
+            <div class="p-6 flex flex-col items-center">
+                 <img th:if="${user.wechatQrCode != null}" th:src="${user.wechatQrCode}" class="w-32 h-32 rounded-lg opacity-50 grayscale">
+                 <div th:if="${user.wechatQrCode == null}" class="text-[10px] text-slate-600 italic">未上传二维码</div>
+            </div>
+        </div>
+
+        <div class="bg-slate-900/50 p-4 rounded-2xl border border-slate-800">
+            <h4 class="text-sm font-bold text-slate-500 mb-2">个人简介</h4>
+            <p class="text-slate-300" th:text="${user.bio != null ? user.bio : '这个酒友很懒，什么都没写~'}">酒量很好，欢迎来 A01 找我玩呀 ~</p>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="fixed bottom-0 left-0 right-0 bg-slate-900 border-t border-slate-800 p-2 flex justify-around items-center z-50">
+        <a th:href="@{/home}" class="flex flex-col items-center text-slate-500">
+            <span class="text-xl">🏠</span>
+            <span class="text-xs">首页</span>
+        </a>
+        <a th:href="@{/tables(groupId=${groupId})}" class="flex flex-col items-center text-slate-500">
+            <span class="text-xl">📊</span>
+            <span class="text-xs">台位</span>
+        </a>
+        <a th:href="@{/messages}" class="flex flex-col items-center text-slate-500 relative">
+            <span class="text-xl">🔔</span>
+            <span class="text-xs">消息</span>
+            <div th:if="${unreadCount != null && unreadCount > 0}" class="absolute top-0 right-1 w-2 h-2 bg-red-500 rounded-full"></div>
+        </a>
+        <a th:href="@{/my-profile}" class="flex flex-col items-center" th:classappend="${isOwn} ? 'text-pink-500' : 'text-slate-500'">
+            <span class="text-xl">👤</span>
+            <span class="text-xs">我的</span>
+        </a>
+    </div>
+
+    <!-- Full Image Modal -->
+    <div id="imageModal" class="fixed inset-0 z-50 bg-black hidden flex flex-col items-center justify-center p-4">
+        <button onclick="closeModal()" class="absolute top-6 right-6 text-white text-3xl font-light">&times;</button>
+        <canvas id="watermarkCanvas" class="max-w-full max-h-[80vh] rounded-lg shadow-2xl"></canvas>
+        <div class="mt-6 text-slate-400 text-sm italic">预览模式已开启水印保护</div>
+    </div>
+
+    <script th:inline="javascript">
+        function openFullImage(src, nickname) {
+            const modal = document.getElementById('imageModal');
+            const canvas = document.getElementById('watermarkCanvas');
+            const ctx = canvas.getContext('2d');
+            const img = new Image();
+            
+            img.crossOrigin = "anonymous";
+            img.onload = function() {
+                canvas.width = img.width;
+                canvas.height = img.height;
+                
+                // Draw original image
+                ctx.drawImage(img, 0, 0);
+                
+                // Add Watermark
+                ctx.rotate(-20 * Math.PI / 180);
+                ctx.font = `${Math.floor(img.width / 10)}px sans-serif`;
+                ctx.fillStyle = "rgba(255, 255, 255, 0.2)";
+                ctx.textAlign = "center";
+                
+                const step = img.width / 2;
+                for (let x = -img.width; x < img.width * 2; x += step) {
+                    for (let y = -img.height; y < img.height * 2; y += step) {
+                        ctx.fillText("喝了么 · " + nickname, x, y);
+                    }
+                }
+                
+                modal.classList.remove('hidden');
+            };
+            img.src = src;
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').classList.add('hidden');
+        }
+
+        // 自动更新 URL 以包含 groupId 和 fromTableId，确保微信原生转发也能带上组和桌信息
+        (function() {
+            const groupId = /*[[${groupId}]]*/ null;
+            const fromTableId = /*[[${fromTableId}]]*/ null;
+            if (groupId || fromTableId) {
+                const url = new URL(window.location.href);
+                let changed = false;
+                if (groupId && !url.searchParams.has('groupId')) {
+                    url.searchParams.set('groupId', groupId);
+                    changed = true;
+                }
+                if (fromTableId && !url.searchParams.has('fromTableId')) {
+                    url.searchParams.set('fromTableId', fromTableId);
+                    changed = true;
+                }
+                if (changed) {
+                    window.history.replaceState({}, '', url.toString());
+                }
+            }
+        })();
+    </script>
+</body>
+</html>

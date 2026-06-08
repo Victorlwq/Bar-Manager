@@ -1,0 +1,58 @@
+<view class="container">
+  <view class="header">
+    <text class="title">管理员工作台</text>
+  </view>
+
+  <view class="stat-grid">
+    <view class="stat-card card">
+      <text class="stat-value">{{stats.userCount || 0}}</text>
+      <text class="stat-label">总用户数</text>
+    </view>
+    <view class="stat-card card">
+      <text class="stat-value">{{stats.groupCount || 0}}</text>
+      <text class="stat-label">营销组数</text>
+    </view>
+    <view class="stat-card card">
+      <text class="stat-value">{{stats.tableCount || 0}}</text>
+      <text class="stat-label">台位总数</text>
+    </view>
+  </view>
+
+  <view class="menu-list card">
+    <navigator url="/pages/admin-groups/groups" class="menu-item">
+      <view class="menu-left">
+        <text class="menu-icon">🏢</text>
+        <text class="menu-text">营销组管理</text>
+      </view>
+      <text class="menu-arrow">→</text>
+    </navigator>
+    <navigator url="/pages/admin-users/users" class="menu-item">
+      <view class="menu-left">
+        <text class="menu-icon">👥</text>
+        <text class="menu-text">用户权限管理</text>
+      </view>
+      <text class="menu-arrow">→</text>
+    </navigator>
+    <navigator url="/pages/tables/manage" class="menu-item">
+      <view class="menu-left">
+        <text class="menu-icon">📊</text>
+        <text class="menu-text">全场台位控制</text>
+      </view>
+      <text class="menu-arrow">→</text>
+    </navigator>
+    <navigator url="/pages/admin-settings/settings" class="menu-item">
+      <view class="menu-left">
+        <text class="menu-icon">⚙️</text>
+        <text class="menu-text">系统全局设置</text>
+      </view>
+      <text class="menu-arrow">→</text>
+    </navigator>
+    <navigator url="/pages/admin-logs/logs" class="menu-item">
+      <view class="menu-left">
+        <text class="menu-icon">📜</text>
+        <text class="menu-text">系统运行日志</text>
+      </view>
+      <text class="menu-arrow">→</text>
+    </navigator>
+  </view>
+</view>

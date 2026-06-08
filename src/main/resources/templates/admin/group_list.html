@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>营销组管理 - 喝了么</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; }
+    </style>
+</head>
+<body class="min-h-screen p-4 pb-20">
+    <div class="max-w-lg mx-auto">
+        <div class="flex items-center gap-2 mb-6">
+            <a th:href="@{/home}" class="text-slate-400">←</a>
+            <h1 class="text-2xl font-bold text-pink-500">营销组管理</h1>
+        </div>
+
+        <div th:if="${param.success}" class="bg-green-500/10 border border-green-500 text-green-500 p-3 rounded-lg mb-6 text-sm">
+            <span th:if="${param.success[0] == 'created'}">营销组创建成功</span>
+            <span th:if="${param.success[0] == 'deleted'}">营销组已删除</span>
+            <span th:if="${param.success[0] == 'updated'}">代码更新成功</span>
+            <span th:if="${param.success[0] == 'marketerAdded'}">营销人员分配成功</span>
+        </div>
+
+        <div th:if="${param.error}" class="bg-red-500/10 border border-red-500 text-red-500 p-3 rounded-lg mb-6 text-sm">
+            <span th:if="${param.error[0] == 'invalidCode'}">⚠️ 代码格式错误，必须是8位数字</span>
+            <span th:if="${param.error[0] == 'codeExists'}">⚠️ 该代码已被其他营销组使用</span>
+        </div>
+
+        <!-- Create Group Form -->
+        <form th:action="@{/admin/groups/create}" method="post" class="bg-slate-900 p-6 rounded-2xl border border-slate-800 mb-8 space-y-4">
+            <h2 class="text-lg font-bold text-slate-300">创建新营销组</h2>
+            <div>
+                <label class="block text-sm text-slate-400 mb-1">组名称</label>
+                <input type="text" name="name" required placeholder="例如：西区营销部" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-white">
+            </div>
+            <button type="submit" class="w-full py-3 bg-pink-600 hover:bg-pink-700 rounded-lg font-bold transition-colors">生成营销组 & 8位代码</button>
+        </form>
+
+        <div class="space-y-4">
+            <div th:each="group : ${groups}" class="bg-slate-900 rounded-2xl p-6 border border-slate-800 space-y-4">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="text-xl font-bold text-white" th:text="${group.name}">组名</h3>
+                        <div class="mt-1 flex items-center gap-2">
+                            <span class="text-xs text-slate-500">营销代码：</span>
+                            <span class="text-lg font-mono font-bold text-pink-500" th:text="${group.code}">12345678</span>
+                            <button type="button" class="text-[10px] text-blue-400 hover:underline" onclick="editCode(this)">修改</button>
+                            <form th:action="@{/admin/groups/update-code}" method="post" class="hidden flex items-center gap-1 group-edit-form">
+                                <input type="hidden" name="id" th:value="${group.id}">
+                                <input type="text" name="code" th:value="${group.code}" pattern="\d{8}" maxlength="8" class="w-24 px-1 py-0.5 bg-slate-800 border border-slate-700 rounded text-sm text-pink-500 font-mono focus:outline-none focus:border-pink-500">
+                                <button type="submit" class="text-[10px] text-green-400 hover:underline">保存</button>
+                                <button type="button" class="text-[10px] text-slate-500 hover:underline" onclick="cancelEdit(this)">取消</button>
+                            </form>
+                        </div>
+                    </div>
+                    <form th:action="@{/admin/groups/delete}" method="post" onsubmit="return confirm('确定要删除此营销组吗？组内所有成员和台子将被取消绑定。')">
+                        <input type="hidden" name="id" th:value="${group.id}">
+                        <button type="submit" class="text-red-500 text-xs hover:underline">删除组</button>
+                    </form>
+                </div>
+
+                <div class="pt-4 border-t border-slate-800 space-y-4">
+                    <div>
+                        <h4 class="text-sm font-bold text-slate-400 mb-2">组内营销人员 (<span th:text="${groupMarketersMap.get(group.id) != null ? groupMarketersMap.get(group.id).size() : 0}">0</span>)</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span th:each="m : ${groupMarketersMap.get(group.id)}" 
+                                  th:text="${m.nickname != null ? m.nickname : '未知营销'}" 
+                                  class="px-2 py-1 bg-slate-800 border border-slate-700 rounded text-xs text-slate-300"></span>
+                            <span th:if="${groupMarketersMap.get(group.id) == null || groupMarketersMap.get(group.id).empty}" class="text-xs text-slate-600">暂无营销人员</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-bold text-slate-400 mb-2">组内玩家人数 (<span th:text="${groupPlayersMap.get(group.id) != null ? groupPlayersMap.get(group.id).size() : 0}">0</span>)</h4>
+                    </div>
+
+                    <!-- Add Marketer to Group -->
+                    <form th:action="@{/admin/groups/add-marketer}" method="post" class="flex gap-2">
+                        <input type="hidden" name="groupId" th:value="${group.id}">
+                        <select name="marketerId" required class="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white">
+                            <option value="">-- 选择营销人员 --</option>
+                            <option th:each="entry : ${marketerNames}" 
+                                    th:value="${entry.key}" 
+                                    th:text="${entry.value}"></option>
+                        </select>
+                        <button type="submit" class="bg-blue-600 px-4 py-2 rounded-lg text-xs font-bold">分配入组</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div th:if="${groups.empty}" class="text-center py-10 text-slate-600 italic">
+                尚未创建任何营销组
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation (Admin) -->
+    <div class="fixed bottom-0 left-0 right-0 bg-slate-900 border-t border-slate-800 p-2 flex justify-around items-center z-50">
+        <a th:href="@{/home}" class="flex flex-col items-center text-slate-500">
+            <span class="text-xl">🏠</span>
+            <span class="text-xs">首页</span>
+        </a>
+        <a th:href="@{/admin/groups}" class="flex flex-col items-center text-pink-500">
+            <span class="text-xl">🏢</span>
+            <span class="text-xs">营销组</span>
+        </a>
+        <a th:href="@{/admin/users}" class="flex flex-col items-center text-slate-500">
+            <span class="text-xl">👥</span>
+            <span class="text-xs">用户</span>
+        </a>
+    </div>
+    <script>
+        function editCode(btn) {
+            const container = btn.parentElement;
+            btn.classList.add('hidden');
+            container.querySelector('.text-lg').classList.add('hidden');
+            container.querySelector('.group-edit-form').classList.remove('hidden');
+        }
+        function cancelEdit(btn) {
+            const container = btn.closest('.mt-1');
+            container.querySelector('.group-edit-form').classList.add('hidden');
+            container.querySelector('.text-lg').classList.remove('hidden');
+            container.querySelector('button[type="button"]').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

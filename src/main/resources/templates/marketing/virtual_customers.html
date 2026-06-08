@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>虚拟客户管理 - 喝了么</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; }
+    </style>
+</head>
+<body class="min-h-screen p-4 pb-20">
+    <div class="max-w-lg mx-auto">
+        <div class="flex items-center gap-2 mb-6">
+            <a href="javascript:history.back()" class="text-slate-400">←</a>
+            <h1 class="text-2xl font-bold text-pink-500">虚拟客户管理</h1>
+        </div>
+
+        <!-- Create Virtual Customer Form -->
+        <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 mb-8 shadow-xl">
+            <h2 class="text-lg font-bold mb-4 flex items-center gap-2">
+                <span class="w-6 h-6 bg-pink-500 rounded-full flex items-center justify-center text-xs">+</span>
+                创建虚拟客户
+            </h2>
+            <form th:action="@{/marketing/virtual-customers/create}" method="post" enctype="multipart/form-data" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5 ml-1">昵称</label>
+                    <input type="text" name="nickname" required placeholder="请输入昵称" 
+                           class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder:text-slate-600 focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 transition-all">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5 ml-1">年龄</label>
+                        <input type="number" name="age" required min="18" max="60" value="22"
+                               class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-pink-500 transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5 ml-1">性别</label>
+                        <select name="gender" required class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-pink-500 transition-all">
+                            <option value="FEMALE">女 ♀️</option>
+                            <option value="MALE">男 ♂️</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5 ml-1">上传照片</label>
+                    <input type="file" name="avatarFile" required accept="image/*"
+                           class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-pink-500 transition-all text-xs">
+                </div>
+                <button type="submit" class="w-full bg-pink-600 hover:bg-pink-700 text-white font-bold py-3 rounded-xl shadow-lg shadow-pink-600/20 active:scale-95 transition-all">
+                    立即创建
+                </button>
+            </form>
+        </div>
+
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-bold">已创建列表</h2>
+            <span class="text-xs text-slate-500" th:text="${'共 ' + virtualUsers.size() + ' 位'}">共 0 位</span>
+        </div>
+
+        <div class="space-y-4">
+            <div th:each="user : ${virtualUsers}" class="bg-slate-900 rounded-2xl p-4 border border-slate-800 space-y-4">
+                <div class="flex items-center gap-4">
+                    <a th:href="@{'/profile/' + ${user.id}}" class="relative block shrink-0">
+                        <img th:src="${user.photoPath != null ? user.photoPath : 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + user.nickname}" 
+                             class="w-14 h-14 rounded-2xl object-cover border border-slate-700 hover:border-pink-500 transition-colors">
+                        <!-- 性别图标 -->
+                        <div th:if="${user.gender != null}" class="absolute -top-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center text-[8px] border-2 border-slate-900 z-10 shadow-lg"
+                             th:classappend="${user.gender == 'MALE' ? 'bg-blue-500 text-white' : 'bg-pink-500 text-white'}">
+                            <span th:text="${user.gender == 'MALE' ? '♂️' : '♀️'}"></span>
+                        </div>
+                    </a>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2">
+                            <a th:href="@{'/profile/' + ${user.id}}" class="font-bold text-lg hover:text-pink-500 transition-colors" th:text="${user.nickname}">昵称</a>
+                            <span class="text-[10px] px-2 py-0.5 bg-pink-500/10 text-pink-500 rounded-full border border-pink-500/20 font-medium" th:text="${user.age + '岁'}">22岁</span>
+                        </div>
+                        <div class="text-xs text-slate-500 mt-1">
+                            <span th:text="${user.currentTableId != null ? '当前在台: ' + (tableNames[user.currentTableId] != null ? tableNames[user.currentTableId] : '未知') : '未在台'}">未在台</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <a th:href="@{'/profile/' + ${user.id}}" class="px-4 py-1.5 bg-slate-800 rounded-xl text-xs font-bold border border-slate-700 text-center">查看</a>
+                        <form th:action="@{/marketing/virtual-customers/delete}" method="post" onsubmit="return confirm('确定要删除该虚拟客户吗？')">
+                            <input type="hidden" name="id" th:value="${user.id}">
+                            <button type="submit" class="w-full px-4 py-1.5 bg-red-900/30 text-red-500 rounded-xl text-[10px] border border-red-500/20">删除</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Actions Section for Virtual User -->
+                <div class="flex gap-2 items-center pt-3 border-t border-slate-800">
+                    <form th:action="@{/tables/move}" method="post" class="flex-1 flex gap-2">
+                        <input type="hidden" name="userId" th:value="${user.id}">
+                        <input type="hidden" name="fromTableId" th:value="${user.currentTableId}">
+                        <select name="targetTableId" required class="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-pink-500">
+                            <option value="">-- 加入/分配台位 --</option>
+                            <!-- Thymeleaf helper to get tables from context if available, otherwise we might need to pass tables to this view too -->
+                            <!-- Since we didn't pass tables to virtualCustomers view, let's fix the controller later or use a simple form -->
+                            <option th:each="table : ${@tableRepository.findAll()}" 
+                                    th:value="${table.id}" 
+                                    th:text="${table.tableNumber + ' (' + table.occupantUserIds.size() + '/' + table.capacity + ')'}"
+                                    th:selected="${table.id == user.currentTableId}"></option>
+                        </select>
+                        <button type="submit" class="bg-pink-600 px-3 py-1.5 rounded-lg text-[10px] font-bold whitespace-nowrap">分配</button>
+                    </form>
+                </div>
+            </div>
+
+            <div th:if="${#lists.isEmpty(virtualUsers)}" class="text-center py-10 bg-slate-900/50 rounded-2xl border border-dashed border-slate-800">
+                <div class="text-4xl mb-2">👤</div>
+                <p class="text-slate-500 text-sm">还没有虚拟客户，创建一个吧</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

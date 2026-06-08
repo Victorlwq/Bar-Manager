@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>营销管理 - 喝了么</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; }
+    </style>
+</head>
+<body class="min-h-screen p-4 pb-20">
+    <div class="max-w-lg mx-auto">
+        <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-2">
+                <a th:href="@{/home}" class="text-slate-400">←</a>
+                <h1 class="text-2xl font-bold text-pink-500">营销人员管理</h1>
+            </div>
+            <div class="flex gap-2">
+                <a th:href="@{/admin/virtual-customers}" class="bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 px-4 py-2 rounded-lg text-sm font-bold transition duration-200">虚拟客户</a>
+                <a th:href="@{/admin/marketing/create}" class="bg-pink-600 px-4 py-2 rounded-lg text-sm font-bold">新增营销</a>
+            </div>
+        </div>
+
+        <div th:if="${param.success}" class="bg-green-500/10 border border-green-500 text-green-500 p-3 rounded-lg mb-6 text-sm">
+            <span th:if="${param.success[0] == 'created'}">成功创建营销账号</span>
+            <span th:if="${param.success[0] == 'deleted'}">成功删除营销账号</span>
+            <span th:if="${param.success[0] == 'updated'}">成功更新台位限制</span>
+            <span th:if="${param.success[0] == 'visibilityToggled'}">可见性状态已更新</span>
+        </div>
+
+        <div class="space-y-4">
+            <div th:each="marketer : ${marketers}" class="bg-slate-900 rounded-2xl p-5 border border-slate-800">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="flex items-center gap-4">
+                        <div class="relative">
+                            <img th:src="${marketer.photoPath != null ? marketer.photoPath : 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + marketer.nickname}" 
+                                 class="w-12 h-12 rounded-full object-cover border border-slate-700">
+                            <!-- 性别图标 -->
+                            <div th:if="${marketer.gender != null}" class="absolute -top-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center text-[8px] border-2 border-slate-900 z-10 shadow-lg"
+                                 th:classappend="${marketer.gender == 'MALE' ? 'bg-blue-500 text-white' : 'bg-pink-500 text-white'}">
+                                <span th:text="${marketer.gender == 'MALE' ? '♂️' : '♀️'}"></span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="text-lg font-bold" th:text="${marketer.nickname}">营销昵称</h3>
+                                <form th:action="@{/admin/marketing/toggle-visibility}" method="post">
+                                    <input type="hidden" name="id" th:value="${marketer.id}">
+                                    <button type="submit" class="px-2 py-0.5 rounded text-[10px] font-bold transition-colors"
+                                            th:classappend="${marketer.visible ? 'bg-green-500/10 text-green-500 border border-green-500/20' : 'bg-slate-700 text-slate-400 border border-slate-600'}"
+                                            th:text="${marketer.visible ? '显示中' : '已隐藏'}">
+                                        显示中
+                                    </button>
+                                </form>
+                            </div>
+                            <p class="text-slate-500 text-sm" th:text="${'账号: ' + marketer.phone}">账号: 13800138000</p>
+                        </div>
+                    </div>
+                    <form th:action="@{/admin/marketing/delete}" method="post" onsubmit="return confirm('确定要删除该营销账号吗？')">
+                        <input type="hidden" name="id" th:value="${marketer.id}">
+                        <button type="submit" class="text-red-500 text-sm hover:underline">删除</button>
+                    </form>
+                </div>
+                
+                <form th:action="@{/admin/marketing/update-limit}" method="post" class="flex items-end gap-3 pt-4 border-t border-slate-800">
+                    <input type="hidden" name="id" th:value="${marketer.id}">
+                    <div class="flex-1">
+                        <label class="block text-xs text-slate-500 mb-1">每日最大台位数</label>
+                        <input type="number" name="maxTables" th:value="${marketer.maxTables}" class="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:border-pink-500 text-sm">
+                    </div>
+                    <button type="submit" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs font-bold border border-slate-700">更新限制</button>
+                </form>
+            </div>
+            
+            <div th:if="${marketers.empty}" class="text-center py-20 text-slate-500">
+                暂无营销人员，请先创建。
+            </div>
+        </div>
+    </div>
+</body>
+</html>

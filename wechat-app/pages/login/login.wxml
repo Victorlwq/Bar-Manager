@@ -1,0 +1,13 @@
+<view class="container">
+  <view class="login-box">
+    <text class="title">喝了么</text>
+    <view class="input-group">
+      <input class="input" placeholder="手机号" bindinput="inputPhone" value="{{phone}}" />
+      <input class="input" placeholder="密码" password bindinput="inputPassword" value="{{password}}" />
+    </view>
+    <button class="login-btn" bindtap="handleLogin">立即登录</button>
+    <view class="footer-links">
+      <text class="link" bindtap="goToRegister">没有账号？去注册</text>
+    </view>
+  </view>
+</view>

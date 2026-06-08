@@ -1,0 +1,38 @@
+<wxs src="../../utils/util.wxs" module="util" />
+<view class="container">
+  <view class="header">
+    <text class="title">业绩报表</text>
+    <text class="subtitle">历史累计验证玩家</text>
+  </view>
+
+  <view class="stat-grid">
+    <view class="stat-card card">
+      <text class="stat-value">{{totalCount || 0}}</text>
+      <text class="stat-label">累计引流 (人)</text>
+    </view>
+    <view class="stat-card card highlight">
+      <text class="stat-value">{{todayCount || 0}}</text>
+      <text class="stat-label">今日到场 (人)</text>
+    </view>
+  </view>
+
+  <view class="section-title">玩家明细</view>
+  <view class="player-list">
+    <view class="player-item card" wx:for="{{players}}" wx:key="id">
+      <image class="player-avatar" src="{{util.getImageUrl(item.photoPath, baseUrl) || 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + item.nickname}}"></image>
+      <view class="player-info">
+        <text class="player-nickname">{{item.nickname}}</text>
+        <text class="player-meta">{{item.gender === 'MALE' ? '帅哥' : '美女'}} · {{item.age}}岁</text>
+      </view>
+      <view class="player-status">
+        <text class="status-tag verified">已入场</text>
+      </view>
+      <navigator url="/pages/profile/view?id={{item.id}}" class="view-link">→</navigator>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{players.length === 0}}">
+    <text class="empty-icon">📊</text>
+    <text class="empty-text">暂无历史业绩</text>
+  </view>
+</view>

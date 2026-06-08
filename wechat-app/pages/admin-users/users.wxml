@@ -1,0 +1,54 @@
+<wxs src="../../utils/util.wxs" module="util" />
+<view class="container">
+  <view class="header">
+    <text class="title">用户管理</text>
+    <view class="search-bar">
+      <input class="search-input" placeholder="搜索手机号或昵称" bindinput="handleSearch" value="{{searchQuery}}" />
+    </view>
+  </view>
+
+  <view class="user-list">
+    <view class="user-card card" wx:for="{{filteredUsers}}" wx:key="id" bindtap="goToProfile" data-id="{{item.id}}">
+      <view class="user-main">
+        <image class="user-avatar" src="{{util.getImageUrl(item.photoPath, baseUrl) || 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + item.nickname}}"></image>
+        <view class="user-info">
+          <view class="user-name-row">
+            <text class="user-nickname">{{item.nickname}}</text>
+            <text class="user-role {{item.role}}">{{roleNames[item.role]}}</text>
+          </view>
+          <text class="user-phone">{{item.phone}}</text>
+          <text class="user-group" wx:if="{{item.marketingGroupId}}">所属组: {{groupNameMap[item.marketingGroupId] || '加载中...'}}</text>
+        </view>
+      </view>
+      <view class="user-actions">
+        <button class="action-btn edit" catchtap="showEditModal" data-user="{{item}}">编辑角色/组</button>
+        <button class="action-btn delete" catchtap="handleDelete" data-id="{{item.id}}" data-name="{{item.nickname}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="modal" wx:if="{{showModal}}">
+    <view class="modal-content card">
+      <text class="modal-title">编辑用户: {{editingUser.nickname}}</text>
+      
+      <view class="form-item">
+        <text class="form-label">角色</text>
+        <picker bindchange="onRoleChange" value="{{roleIndex}}" range="{{roleLabels}}">
+          <view class="form-picker">{{roleLabels[roleIndex]}}</view>
+        </picker>
+      </view>
+
+      <view class="form-item" wx:if="{{roleValues[roleIndex] !== 'ADMIN'}}">
+        <text class="form-label">营销组</text>
+        <picker bindchange="onGroupChange" value="{{groupIndex}}" range="{{groupNames}}">
+          <view class="form-picker">{{groupNames[groupIndex]}}</view>
+        </picker>
+      </view>
+
+      <view class="modal-btns">
+        <button class="modal-btn cancel" bindtap="hideEditModal">取消</button>
+        <button class="modal-btn confirm" bindtap="handleUpdate">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

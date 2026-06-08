@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>业绩报表 - 喝了么</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; }
+    </style>
+</head>
+<body class="min-h-screen p-4 pb-20">
+    <div class="max-w-lg mx-auto">
+        <div class="flex items-center gap-2 mb-6">
+            <a href="javascript:history.back()" class="text-slate-400">←</a>
+            <h1 class="text-2xl font-bold text-pink-500">历史业绩报表</h1>
+        </div>
+
+        <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 mb-6 text-center">
+            <div class="text-slate-500 text-sm mb-1 uppercase tracking-wider font-bold">累计招募玩家</div>
+            <div class="text-5xl font-black text-white" th:text="${players.size()}">0</div>
+        </div>
+
+        <h3 class="font-bold text-slate-400 mb-4 px-2 uppercase text-xs tracking-widest">历史玩家名单</h3>
+        <div class="space-y-3">
+            <div th:each="user : ${players}" class="bg-slate-900 rounded-2xl p-4 border border-slate-800 flex items-center justify-between group hover:border-pink-500/30 transition-all">
+                <div class="flex items-center gap-3">
+                    <img th:src="${user.photoPath != null ? user.photoPath : 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + user.nickname}" 
+                         class="w-10 h-10 rounded-full object-cover border border-slate-700">
+                    <div>
+                        <div class="font-bold text-sm" th:text="${user.nickname}">玩家昵称</div>
+                        <div class="text-[10px] text-slate-500" th:text="${user.phone}">手机号</div>
+                    </div>
+                </div>
+                <a th:href="@{'/profile/' + ${user.id}}" class="px-3 py-1 bg-slate-800 rounded-lg text-xs font-bold border border-slate-700 group-hover:bg-pink-600 group-hover:border-pink-500 transition-all">主页</a>
+            </div>
+            
+            <div th:if="${players.empty}" class="text-center py-20 text-slate-500">
+                <div class="text-4xl mb-4">📈</div>
+                <p>暂无历史业绩记录</p>
+                <p class="text-xs mt-1">快去招募你的第一批忠实玩家吧！</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

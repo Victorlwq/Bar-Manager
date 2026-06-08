@@ -1,0 +1,46 @@
+<view class="container">
+  <view class="header">
+    <text class="title">营销组管理</text>
+    <button class="add-btn" bindtap="showCreateModal">+ 新增组</button>
+  </view>
+
+  <view class="group-list">
+    <view class="group-card card" wx:for="{{groups}}" wx:key="id">
+      <view class="group-info">
+        <view class="group-name-row">
+          <text class="group-name">{{item.name}}</text>
+          <text class="group-code">码: {{item.code}}</text>
+        </view>
+        <view class="group-stats">
+          <text class="stat-item">营销: {{groupMarketersMap[item.id].length || 0}}</text>
+          <text class="stat-item">玩家: {{groupPlayersMap[item.id].length || 0}}</text>
+        </view>
+      </view>
+      <view class="group-actions">
+        <button class="action-btn edit" bindtap="showEditModal" data-group="{{item}}">改码</button>
+        <button class="action-btn delete" bindtap="handleDelete" data-id="{{item.id}}" data-name="{{item.name}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="modal" wx:if="{{showModal}}">
+    <view class="modal-content card">
+      <text class="modal-title">创建新营销组</text>
+      <input class="modal-input" placeholder="输入营销组名称" bindinput="inputGroupName" value="{{newGroupName}}" />
+      <view class="modal-btns">
+        <button class="modal-btn cancel" bindtap="hideCreateModal">取消</button>
+        <button class="modal-btn confirm" bindtap="handleCreate">创建</button>
+      </view>
+    </view>
+  </view>
+  <view class="modal" wx:if="{{showEditModal}}">
+    <view class="modal-content card">
+      <text class="modal-title">修改代码: {{editingGroup.name}}</text>
+      <input class="modal-input" placeholder="输入8位数字代码" type="number" maxlength="8" bindinput="inputGroupCode" value="{{newGroupCode}}" />
+      <view class="modal-btns">
+        <button class="modal-btn cancel" bindtap="hideEditModal">取消</button>
+        <button class="modal-btn confirm" bindtap="handleUpdateCode">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

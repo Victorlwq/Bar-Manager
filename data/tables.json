@@ -1,0 +1,19 @@
+[ {
+  "id" : "1e6c0e22-3e0e-4587-bdba-8e1206899186:A01",
+  "tableNumber" : "A01",
+  "name" : "122",
+  "capacity" : 12,
+  "ownerId" : "e37e7473-4900-4a30-941b-f15262fee391",
+  "ownerNickname" : "yxt",
+  "marketingGroupId" : "1e6c0e22-3e0e-4587-bdba-8e1206899186",
+  "occupantUserIds" : [ "208bc526-3d48-46fa-bedb-07e353ce3ab2" ]
+}, {
+  "id" : "null:A01",
+  "tableNumber" : "A01",
+  "name" : "112",
+  "capacity" : 12,
+  "ownerId" : "e37e7473-4900-4a30-941b-f15262fee391",
+  "ownerNickname" : "yxt",
+  "marketingGroupId" : null,
+  "occupantUserIds" : [ ]
+} ]

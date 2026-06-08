@@ -1,0 +1,1011 @@
+[ {
+  "id" : "99982d0e-b0fe-44c6-b82a-c204041f3dc1",
+  "senderId" : "e37e7473-4900-4a30-941b-f15262fee391",
+  "senderNickname" : "yxt",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "将玩家 12 移动到台位 1e6c0e22-3e0e-4587-bdba-8e1206899186:A01",
+  "timestamp" : 1772220271130,
+  "read" : false
+}, {
+  "id" : "cf96443d-0681-4c9f-92c2-6c98dad9c96d",
+  "senderId" : "e37e7473-4900-4a30-941b-f15262fee391",
+  "senderNickname" : "yxt",
+  "receiverId" : "208bc526-3d48-46fa-bedb-07e353ce3ab2",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83D\uDD04",
+  "content" : "您已被移动到台位 1e6c0e22-3e0e-4587-bdba-8e1206899186:A01",
+  "timestamp" : 1772220271129,
+  "read" : false
+}, {
+  "id" : "4bdd69cd-fc96-4720-a43f-e43d702fbf25",
+  "senderId" : "e37e7473-4900-4a30-941b-f15262fee391",
+  "senderNickname" : "yxt",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "新增了台位: A01 (122)",
+  "timestamp" : 1772220257528,
+  "read" : false
+}, {
+  "id" : "216ba205-6778-4771-a980-2caa2bb073ea",
+  "senderId" : "ADMIN",
+  "senderNickname" : "管理员",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "将营销 yxt 加入了组 yxt的小九九",
+  "timestamp" : 1772220211321,
+  "read" : false
+}, {
+  "id" : "85753848-95be-4276-90cc-531d033ffc5b",
+  "senderId" : "e37e7473-4900-4a30-941b-f15262fee391",
+  "senderNickname" : "yxt",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "新增了台位: A01 (112)",
+  "timestamp" : 1772220160447,
+  "read" : false
+}, {
+  "id" : "2e6e8507-cf45-4466-917b-8b0ddd1b71a6",
+  "senderId" : "SYSTEM",
+  "senderNickname" : "管理",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "重置并清空了所有台位",
+  "timestamp" : 1772220100602,
+  "read" : false
+}, {
+  "id" : "8db54baf-27d1-4f0f-aef7-b15e7bf90bd9",
+  "senderId" : "e37e7473-4900-4a30-941b-f15262fee391",
+  "senderNickname" : "yxt",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "创建了虚拟客户: 12",
+  "timestamp" : 1772220051235,
+  "read" : false
+}, {
+  "id" : "3e9c5ee0-15b9-41bd-b22a-d3adf599381a",
+  "senderId" : "ADMIN",
+  "senderNickname" : "管理员",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "创建了新营销账号: yxt",
+  "timestamp" : 1772220036305,
+  "read" : false
+}, {
+  "id" : "1d5f6288-1bcb-4f10-9e8f-2e31aba33233",
+  "senderId" : "308b0db4-c4ae-4e75-b947-9d67a4b4548a",
+  "senderNickname" : "系统管理员",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "将玩家 123 移动到台位 C23",
+  "timestamp" : 1772219161728,
+  "read" : false
+}, {
+  "id" : "dc26ba66-0666-4d3b-82d9-fc47203fce5e",
+  "senderId" : "308b0db4-c4ae-4e75-b947-9d67a4b4548a",
+  "senderNickname" : "系统管理员",
+  "receiverId" : "300870e2-176e-4bbc-9ec1-90e3f005c08f",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83D\uDD04",
+  "content" : "您已被移动到台位 C23",
+  "timestamp" : 1772219161724,
+  "read" : false
+}, {
+  "id" : "627c0595-9204-49f6-bdbf-83fbe97948ff",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "离开了台位 C23",
+  "timestamp" : 1772219029804,
+  "read" : false
+}, {
+  "id" : "d0f63811-c910-41ea-8dd0-2490ba10a909",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83D\uDC4B",
+  "content" : "您已离开台位 C23",
+  "timestamp" : 1772219029799,
+  "read" : false
+}, {
+  "id" : "a35b7e81-3d70-4130-b364-fe4d7bc865c3",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "生成了入场验证码: V8WN",
+  "timestamp" : 1772218733122,
+  "read" : false
+}, {
+  "id" : "c94ad4ff-8a4c-4021-8ac5-634f2fed4a6a",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "将玩家 111 移动到台位 C23",
+  "timestamp" : 1772218573648,
+  "read" : false
+}, {
+  "id" : "67425354-5281-45c7-b78f-fa59ae3333f6",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : "2f9ac858-74fd-4399-a4cd-5376b56c1bcd",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83D\uDD04",
+  "content" : "您已被移动到台位 C23",
+  "timestamp" : 1772218573647,
+  "read" : false
+}, {
+  "id" : "27694478-2f47-49bb-ab46-6c75a581bd11",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "创建了虚拟客户: 111",
+  "timestamp" : 1772218571659,
+  "read" : false
+}, {
+  "id" : "241ea9a3-070f-420d-8e18-c82083f773c0",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "删除了虚拟客户: 123",
+  "timestamp" : 1772218561433,
+  "read" : false
+}, {
+  "id" : "57ae4922-f904-42bb-9232-596ead8c4651",
+  "senderId" : "1e975fb7-384f-4b5d-a236-5d98b291821d",
+  "senderNickname" : "123",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "离开了台位 C23",
+  "timestamp" : 1772218561430,
+  "read" : false
+}, {
+  "id" : "9fed9dd8-a6ff-4c26-9bdd-5995bdf4529b",
+  "senderId" : "1e975fb7-384f-4b5d-a236-5d98b291821d",
+  "senderNickname" : "123",
+  "receiverId" : "1e975fb7-384f-4b5d-a236-5d98b291821d",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83D\uDC4B",
+  "content" : "您已离开台位 C23",
+  "timestamp" : 1772218561426,
+  "read" : false
+}, {
+  "id" : "2b5c8dc4-3457-4da7-8163-6158fe47788a",
+  "senderId" : "1d2f6c55-93ca-4154-b4d8-d219858c1eee",
+  "senderNickname" : "tes",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "加入了台位 C23",
+  "timestamp" : 1772218264182,
+  "read" : false
+}, {
+  "id" : "b08887b8-278e-41ca-bb37-54504159fb97",
+  "senderId" : "1d2f6c55-93ca-4154-b4d8-d219858c1eee",
+  "senderNickname" : "tes",
+  "receiverId" : "1d2f6c55-93ca-4154-b4d8-d219858c1eee",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83C\uDF7B",
+  "content" : "您已成功加入台位 C23",
+  "timestamp" : 1772218264181,
+  "read" : true
+}, {
+  "id" : "8c23f17a-534b-4541-8fbe-42177d28b5ce",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "验证了玩家 tes 入场",
+  "timestamp" : 1772218239217,
+  "read" : false
+}, {
+  "id" : "dbb1dccd-1917-42b9-a4b9-f773aeae3570",
+  "senderId" : "1d2f6c55-93ca-4154-b4d8-d219858c1eee",
+  "senderNickname" : "tes",
+  "receiverId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83D\uDC64",
+  "content" : "新玩家 tes 使用您的验证码成功入场。",
+  "timestamp" : 1772218239216,
+  "read" : false
+}, {
+  "id" : "385dca7a-10e9-40d8-9f8b-364f3b869d5c",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : "1d2f6c55-93ca-4154-b4d8-d219858c1eee",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83C\uDF89",
+  "content" : "验证成功！您已由营销 Rika~ 认证入场。",
+  "timestamp" : 1772218239215,
+  "read" : true
+}, {
+  "id" : "baaccfd6-f334-4bc7-a1fc-81f9e832bfe4",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "生成了入场验证码: KQH2",
+  "timestamp" : 1772218222562,
+  "read" : false
+}, {
+  "id" : "d4187e8c-b0e4-4209-bd55-705d6ec1e3c3",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "加入了台位 C23",
+  "timestamp" : 1772218069445,
+  "read" : false
+}, {
+  "id" : "72ef8915-54fd-47d8-9798-f95e2a171425",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83C\uDF7B",
+  "content" : "您已成功加入台位 C23",
+  "timestamp" : 1772218069441,
+  "read" : true
+}, {
+  "id" : "3fe50c76-d4ec-405b-b33f-3bc662ea25b6",
+  "senderId" : "SYSTEM",
+  "senderNickname" : "管理",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "删除了台位 C01",
+  "timestamp" : 1772217475856,
+  "read" : false
+}, {
+  "id" : "1fe98d52-77b8-45f3-96b6-04e54dd30b58",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "新增了台位: C01 (ddr)",
+  "timestamp" : 1772217473744,
+  "read" : false
+}, {
+  "id" : "b911b097-82f6-428f-a653-eb3bc8ee9e85",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "新增了台位: C23 (ddr)",
+  "timestamp" : 1772217449301,
+  "read" : false
+}, {
+  "id" : "4263eede-7b0e-48a1-ae5b-acb387eda849",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "离开了台位 C23",
+  "timestamp" : 1772215770321,
+  "read" : false
+}, {
+  "id" : "f489204d-6638-4f11-a537-b2dec2f642c9",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83D\uDC4B",
+  "content" : "您已离开台位 C23",
+  "timestamp" : 1772215770320,
+  "read" : true
+}, {
+  "id" : "1126c84f-b313-436d-b67b-920347cf8305",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "加入了台位 C23",
+  "timestamp" : 1772215768096,
+  "read" : false
+}, {
+  "id" : "2475adb4-d53e-4fc9-9d08-cd54c2b6ac57",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83C\uDF7B",
+  "content" : "您已成功加入台位 C23",
+  "timestamp" : 1772215768091,
+  "read" : true
+}, {
+  "id" : "21c4147f-c009-4ffc-b530-c5df61666d9a",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "将玩家 123 移动到台位 C23",
+  "timestamp" : 1772215401896,
+  "read" : false
+}, {
+  "id" : "f23ca2e7-9baa-4d85-bda1-4aaeffdab3e8",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : "1e975fb7-384f-4b5d-a236-5d98b291821d",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83D\uDD04",
+  "content" : "您已被移动到台位 C23",
+  "timestamp" : 1772215401894,
+  "read" : false
+}, {
+  "id" : "b9436aaf-a1a7-4471-9c35-338a2b35ddd6",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "创建了虚拟客户: 123",
+  "timestamp" : 1772215398641,
+  "read" : false
+}, {
+  "id" : "126a9fed-8c72-40a2-ae3a-f7f711377227",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "新增了台位: C23 (yoo)",
+  "timestamp" : 1772215064145,
+  "read" : false
+}, {
+  "id" : "5a0fbdfb-792c-45d0-94da-b7969478867a",
+  "senderId" : "SYSTEM",
+  "senderNickname" : "系统",
+  "receiverId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83D\uDD55",
+  "content" : "每日场次已结束，您的入场状态及台位信息已自动重置。",
+  "timestamp" : 1772215058346,
+  "read" : true
+}, {
+  "id" : "66a41afb-8674-4670-8a5b-fcf87a3fc9b0",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "生成了入场验证码: H00V",
+  "timestamp" : 1772134449024,
+  "read" : false
+}, {
+  "id" : "95748a91-ca7d-47ba-bfe4-be007891f13f",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "生成了入场验证码: 62EI",
+  "timestamp" : 1772133377964,
+  "read" : false
+}, {
+  "id" : "df6fa6fe-fe58-4013-8aa4-367e1f11f062",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "生成了入场验证码: GQYQ",
+  "timestamp" : 1772132847028,
+  "read" : false
+}, {
+  "id" : "6c62f7fe-acba-49e3-be00-6cb5a101057b",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "生成了入场验证码: 6FHB",
+  "timestamp" : 1772132838489,
+  "read" : false
+}, {
+  "id" : "5bf7a964-11a4-4653-a6fe-3a10ba8bf55c",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "生成了入场验证码: RVXC",
+  "timestamp" : 1772132836851,
+  "read" : false
+}, {
+  "id" : "beb9f2ab-8ea2-4eb0-a99b-5dfd9721fcdb",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "生成了入场验证码: KTQ1",
+  "timestamp" : 1772127028842,
+  "read" : false
+}, {
+  "id" : "6df56451-c158-47e7-bd45-3fb91b25a4f9",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "生成了入场验证码: WM90",
+  "timestamp" : 1772127023668,
+  "read" : false
+}, {
+  "id" : "fe72c8dd-0ba0-42c0-807c-5befefa425cd",
+  "senderId" : "ADMIN",
+  "senderNickname" : "管理员",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "修改了营销组 yxt的小九九 的代码: 62575303 -> 88888888",
+  "timestamp" : 1772126771650,
+  "read" : false
+}, {
+  "id" : "b3870b20-b34b-4b05-b857-57d59ceb675b",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "生成了入场验证码: FKV8",
+  "timestamp" : 1772124919784,
+  "read" : false
+}, {
+  "id" : "a4419d1f-bb5e-4d4b-b6b7-fded9229db03",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "加入了台位 A01",
+  "timestamp" : 1772118727535,
+  "read" : false
+}, {
+  "id" : "5301184f-a942-43d3-9056-eef0eda3cada",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83C\uDF7B",
+  "content" : "您已成功加入台位 A01",
+  "timestamp" : 1772118727532,
+  "read" : true
+}, {
+  "id" : "92b535fb-402a-48cb-b9b2-8b054e055b68",
+  "senderId" : "SYSTEM",
+  "senderNickname" : "管理",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "删除了台位 C01",
+  "timestamp" : 1772111401559,
+  "read" : false
+}, {
+  "id" : "b37b5f19-f2f0-4766-8136-137fed4f2eb3",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "新增了台位: A01 (Yoo)",
+  "timestamp" : 1772111387523,
+  "read" : false
+}, {
+  "id" : "39837d87-8433-49c3-9757-23560c747364",
+  "senderId" : "b819d108-dc4b-4981-b9d3-32ec9973eda2",
+  "senderNickname" : "Rika~",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "生成了入场验证码: XVVJ",
+  "timestamp" : 1772111375797,
+  "read" : false
+}, {
+  "id" : "b4f77920-7779-4a5a-848b-8be604e73dce",
+  "senderId" : "ADMIN",
+  "senderNickname" : "管理员",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "将营销 Rika~ 加入了组 yxt的小九九",
+  "timestamp" : 1772111361809,
+  "read" : false
+}, {
+  "id" : "1b589935-0675-4095-abd5-092f82de6453",
+  "senderId" : "ADMIN",
+  "senderNickname" : "管理员",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "创建了新营销账号: Rika~",
+  "timestamp" : 1772111356870,
+  "read" : false
+}, {
+  "id" : "969409bd-31c5-4646-ae94-c8cbf088548e",
+  "senderId" : "ADMIN",
+  "senderNickname" : "管理员",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "删除了用户，ID: 6d5fe72c-90c3-4f02-a173-02f410a37336",
+  "timestamp" : 1772111342242,
+  "read" : false
+}, {
+  "id" : "eaf9305d-674e-43d9-9c6d-eb9c279c8e0e",
+  "senderId" : "6d5fe72c-90c3-4f02-a173-02f410a37336",
+  "senderNickname" : "lwqqaq",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "离开了台位 C01",
+  "timestamp" : 1772111342240,
+  "read" : false
+}, {
+  "id" : "8af94f01-bae6-4444-a9dd-6b57461c320f",
+  "senderId" : "6d5fe72c-90c3-4f02-a173-02f410a37336",
+  "senderNickname" : "lwqqaq",
+  "receiverId" : "6d5fe72c-90c3-4f02-a173-02f410a37336",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83D\uDC4B",
+  "content" : "您已离开台位 C01",
+  "timestamp" : 1772111342236,
+  "read" : false
+}, {
+  "id" : "d1cb9e83-acf7-4df4-b12b-ccff1a83049b",
+  "senderId" : "ADMIN",
+  "senderNickname" : "管理员",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "删除了营销组: sbsb",
+  "timestamp" : 1772111140496,
+  "read" : false
+}, {
+  "id" : "64c7170a-6772-4920-8962-0f48391f0ef4",
+  "senderId" : "ADMIN",
+  "senderNickname" : "管理员",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "删除了用户，ID: cedde8ad-6fa6-4b7c-8605-388d5f320886",
+  "timestamp" : 1772111130654,
+  "read" : false
+}, {
+  "id" : "d3677048-f82f-4e93-849d-46f296bead52",
+  "senderId" : "ADMIN",
+  "senderNickname" : "管理员",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "删除了用户，ID: 79fab88c-b5ff-470b-bbe6-feafe4813aad",
+  "timestamp" : 1772111129197,
+  "read" : false
+}, {
+  "id" : "95edc645-ae30-4387-b431-dbd78fc68b0a",
+  "senderId" : "ADMIN",
+  "senderNickname" : "管理员",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "删除了用户，ID: 7fa51f13-216d-4855-a98c-cc18f6156478",
+  "timestamp" : 1772111127344,
+  "read" : false
+}, {
+  "id" : "3ad9f974-020f-4666-b93d-e85d8f27b190",
+  "senderId" : "ADMIN",
+  "senderNickname" : "管理员",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "删除了用户，ID: 58c4bf5b-cb0b-4f5a-91f3-dddb2802647d",
+  "timestamp" : 1772111125655,
+  "read" : false
+}, {
+  "id" : "f625fb5c-7335-4fa7-a7a3-d0f932014369",
+  "senderId" : "ADMIN",
+  "senderNickname" : "管理员",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "删除了用户，ID: 77bd42be-f373-42c4-a28c-d3308b0473b0",
+  "timestamp" : 1772111123429,
+  "read" : false
+}, {
+  "id" : "3f91797b-e048-4b01-959d-09123c707ae2",
+  "senderId" : "79fab88c-b5ff-470b-bbe6-feafe4813aad",
+  "senderNickname" : "test",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "离开了台位 C01",
+  "timestamp" : 1772110954305,
+  "read" : false
+}, {
+  "id" : "1632d4d7-1950-4c1d-9a3a-001c4b6b285c",
+  "senderId" : "79fab88c-b5ff-470b-bbe6-feafe4813aad",
+  "senderNickname" : "test",
+  "receiverId" : "79fab88c-b5ff-470b-bbe6-feafe4813aad",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83D\uDC4B",
+  "content" : "您已离开台位 C01",
+  "timestamp" : 1772110954304,
+  "read" : false
+}, {
+  "id" : "218d711c-0652-42ce-a074-ddb11594834d",
+  "senderId" : "79fab88c-b5ff-470b-bbe6-feafe4813aad",
+  "senderNickname" : "test",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "新增了台位: C01 (C12)",
+  "timestamp" : 1772110880998,
+  "read" : false
+}, {
+  "id" : "0cef446b-ac22-4c76-9f2d-6ee0c23834d6",
+  "senderId" : "cedde8ad-6fa6-4b7c-8605-388d5f320886",
+  "senderNickname" : "yxt",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "将玩家 lwqqaq 移动到台位 C01",
+  "timestamp" : 1772110691000,
+  "read" : false
+}, {
+  "id" : "73b8a188-8a04-4646-8f33-e888db31c668",
+  "senderId" : "cedde8ad-6fa6-4b7c-8605-388d5f320886",
+  "senderNickname" : "yxt",
+  "receiverId" : "6d5fe72c-90c3-4f02-a173-02f410a37336",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83D\uDD04",
+  "content" : "您已被移动到台位 C01",
+  "timestamp" : 1772110690999,
+  "read" : false
+}, {
+  "id" : "bf21fc00-ea33-4b6a-b35e-10754f29cffe",
+  "senderId" : "cedde8ad-6fa6-4b7c-8605-388d5f320886",
+  "senderNickname" : "yxt",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "新增了台位: C01 (Yoo!)",
+  "timestamp" : 1772110674639,
+  "read" : false
+}, {
+  "id" : "df4b6019-a722-495e-9af1-23ff7c43662c",
+  "senderId" : "SYSTEM",
+  "senderNickname" : "管理",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "删除了台位 C02",
+  "timestamp" : 1772110653378,
+  "read" : false
+}, {
+  "id" : "0970aeec-5526-4c4c-a1ed-7bf999233c64",
+  "senderId" : "79fab88c-b5ff-470b-bbe6-feafe4813aad",
+  "senderNickname" : "test",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "加入了台位 C01",
+  "timestamp" : 1772110276304,
+  "read" : false
+}, {
+  "id" : "0bd6e914-e11e-423d-b9d0-ed115ae42fd2",
+  "senderId" : "79fab88c-b5ff-470b-bbe6-feafe4813aad",
+  "senderNickname" : "test",
+  "receiverId" : "79fab88c-b5ff-470b-bbe6-feafe4813aad",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83C\uDF7B",
+  "content" : "您已成功加入台位 C01",
+  "timestamp" : 1772110276303,
+  "read" : false
+}, {
+  "id" : "d09dcf41-6d97-4f57-ad3b-1534bc02ab57",
+  "senderId" : "79fab88c-b5ff-470b-bbe6-feafe4813aad",
+  "senderNickname" : "test",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "新增了台位: C01 (112)",
+  "timestamp" : 1772110247307,
+  "read" : false
+}, {
+  "id" : "4397e6be-2131-450a-921b-0ee16771e1d4",
+  "senderId" : "ADMIN",
+  "senderNickname" : "管理员",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "将营销 test 加入了组 sbsb",
+  "timestamp" : 1772110231971,
+  "read" : false
+}, {
+  "id" : "027d5751-bb85-487e-b700-c7afff3c09e2",
+  "senderId" : "ADMIN",
+  "senderNickname" : "管理员",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "创建了新营销账号: test",
+  "timestamp" : 1772110224279,
+  "read" : false
+}, {
+  "id" : "c7de2ebd-b1cd-46d8-a6a6-8a60614b3f6b",
+  "senderId" : "ADMIN",
+  "senderNickname" : "管理员",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "创建了营销组: sbsb，代码: 80132277",
+  "timestamp" : 1772110212658,
+  "read" : false
+}, {
+  "id" : "5be29798-1a00-4bd2-9dff-8c5e96698c3a",
+  "senderId" : "ADMIN",
+  "senderNickname" : "管理员",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "将营销 yxt 加入了组 yxt的小九九",
+  "timestamp" : 1772108351268,
+  "read" : false
+}, {
+  "id" : "5f7eca11-9b47-4525-84b5-a685c63b32c4",
+  "senderId" : "ADMIN",
+  "senderNickname" : "管理员",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "创建了营销组: yxt的小九九，代码: 62575303",
+  "timestamp" : 1772108349229,
+  "read" : false
+}, {
+  "id" : "e3065546-fdd4-496d-ab80-7d0105a4abaf",
+  "senderId" : "ADMIN",
+  "senderNickname" : "管理员",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "删除了营销组: Verification Group 2",
+  "timestamp" : 1772108339950,
+  "read" : false
+}, {
+  "id" : "6c814e14-e82c-448e-aa30-3e581f9877c5",
+  "senderId" : "ADMIN",
+  "senderNickname" : "管理员",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "删除了营销组: Verification Group 1",
+  "timestamp" : 1772108338625,
+  "read" : false
+}, {
+  "id" : "42184a57-d52d-416e-bfa3-2e4586aa1ab9",
+  "senderId" : "ADMIN",
+  "senderNickname" : "管理员",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "删除了用户，ID: 68535fe6-0d89-4ef3-8415-838a8702eb6d",
+  "timestamp" : 1772107444682,
+  "read" : false
+}, {
+  "id" : "bd01ee1a-5ce9-4162-acd5-fc6455b8b593",
+  "senderId" : "cedde8ad-6fa6-4b7c-8605-388d5f320886",
+  "senderNickname" : "yxt",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "生成了入场验证码: KSJN",
+  "timestamp" : 1772091302551,
+  "read" : false
+}, {
+  "id" : "14195551-b7ff-4847-a1c9-2c3fc91a012b",
+  "senderId" : "cedde8ad-6fa6-4b7c-8605-388d5f320886",
+  "senderNickname" : "yxt",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "生成了入场验证码: AA4A",
+  "timestamp" : 1772091301625,
+  "read" : false
+}, {
+  "id" : "f387be1f-270e-42d6-a044-0ae7b9f63435",
+  "senderId" : "6d5fe72c-90c3-4f02-a173-02f410a37336",
+  "senderNickname" : "lwqqaq",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "加入了台位 C02",
+  "timestamp" : 1772090707961,
+  "read" : false
+}, {
+  "id" : "3090f69f-5f87-44e1-9ded-0850875d2d5b",
+  "senderId" : "6d5fe72c-90c3-4f02-a173-02f410a37336",
+  "senderNickname" : "lwqqaq",
+  "receiverId" : "6d5fe72c-90c3-4f02-a173-02f410a37336",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83C\uDF7B",
+  "content" : "您已成功加入台位 C02",
+  "timestamp" : 1772090707960,
+  "read" : true
+}, {
+  "id" : "58d2a5f2-a600-4696-9dfa-d1bc065afd2c",
+  "senderId" : "cedde8ad-6fa6-4b7c-8605-388d5f320886",
+  "senderNickname" : "yxt",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "验证了玩家 lwqqaq 入场",
+  "timestamp" : 1772090701327,
+  "read" : false
+}, {
+  "id" : "191974e4-110b-4cdc-a4cd-cba4c0c67846",
+  "senderId" : "cedde8ad-6fa6-4b7c-8605-388d5f320886",
+  "senderNickname" : "yxt",
+  "receiverId" : "6d5fe72c-90c3-4f02-a173-02f410a37336",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83C\uDF89",
+  "content" : "验证成功！您已由营销 yxt 认证入场。",
+  "timestamp" : 1772090701325,
+  "read" : true
+}, {
+  "id" : "608eb3ee-017a-4ad5-b1e1-6e33e635851d",
+  "senderId" : "6d5fe72c-90c3-4f02-a173-02f410a37336",
+  "senderNickname" : "lwqqaq",
+  "receiverId" : "cedde8ad-6fa6-4b7c-8605-388d5f320886",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83D\uDC64",
+  "content" : "新玩家 lwqqaq 使用您的验证码成功入场。",
+  "timestamp" : 1772090701325,
+  "read" : true
+}, {
+  "id" : "aa4c3cf7-3fd9-40c2-92d0-2741b9b04640",
+  "senderId" : "SYSTEM",
+  "senderNickname" : "管理操作",
+  "receiverId" : "cedde8ad-6fa6-4b7c-8605-388d5f320886",
+  "type" : "NOTIFICATION",
+  "icon" : "⚠️",
+  "content" : "玩家 lwqqaq 的绑定已解除。",
+  "timestamp" : 1772090680099,
+  "read" : true
+}, {
+  "id" : "5d288109-47ea-4740-8f4e-7d0e9824043e",
+  "senderId" : "SYSTEM",
+  "senderNickname" : "管理操作",
+  "receiverId" : "6d5fe72c-90c3-4f02-a173-02f410a37336",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83D\uDD13",
+  "content" : "您与营销的绑定已解除，入场状态已重置。",
+  "timestamp" : 1772090680099,
+  "read" : true
+}, {
+  "id" : "85781a6f-44cd-4490-93c7-32ec02e2be40",
+  "senderId" : "6d5fe72c-90c3-4f02-a173-02f410a37336",
+  "senderNickname" : "lwqqaq",
+  "receiverId" : "6d5fe72c-90c3-4f02-a173-02f410a37336",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83D\uDC4B",
+  "content" : "您已离开台位 C02",
+  "timestamp" : 1772090668839,
+  "read" : true
+}, {
+  "id" : "96b86262-17b6-40bc-96cd-8002de0c4ca7",
+  "senderId" : "6d5fe72c-90c3-4f02-a173-02f410a37336",
+  "senderNickname" : "lwqqaq",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "离开了台位 C02",
+  "timestamp" : 1772090668839,
+  "read" : false
+}, {
+  "id" : "b625aec2-7f90-4892-a36c-8ead5ecc331d",
+  "senderId" : "6d5fe72c-90c3-4f02-a173-02f410a37336",
+  "senderNickname" : "lwqqaq",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "加入了台位 C02",
+  "timestamp" : 1772090667470,
+  "read" : false
+}, {
+  "id" : "6f539834-9a32-44d5-bb70-ec42453639b3",
+  "senderId" : "6d5fe72c-90c3-4f02-a173-02f410a37336",
+  "senderNickname" : "lwqqaq",
+  "receiverId" : "6d5fe72c-90c3-4f02-a173-02f410a37336",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83C\uDF7B",
+  "content" : "您已成功加入台位 C02",
+  "timestamp" : 1772090667469,
+  "read" : true
+}, {
+  "id" : "d0ff5d77-585d-4a12-a928-1df628977b2c",
+  "senderId" : "cedde8ad-6fa6-4b7c-8605-388d5f320886",
+  "senderNickname" : "yxt",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "生成了入场验证码: IA7M",
+  "timestamp" : 1772090652914,
+  "read" : false
+}, {
+  "id" : "9156bf0f-59dd-4935-8977-f3caf9ef6d2c",
+  "senderId" : "cedde8ad-6fa6-4b7c-8605-388d5f320886",
+  "senderNickname" : "yxt",
+  "receiverId" : "cedde8ad-6fa6-4b7c-8605-388d5f320886",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83C\uDF7B",
+  "content" : "您已成功加入台位 C02",
+  "timestamp" : 1772090645962,
+  "read" : true
+}, {
+  "id" : "f0f82c06-003d-41ab-9c24-951f67bc6ee2",
+  "senderId" : "cedde8ad-6fa6-4b7c-8605-388d5f320886",
+  "senderNickname" : "yxt",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "加入了台位 C02",
+  "timestamp" : 1772090645962,
+  "read" : false
+}, {
+  "id" : "ea732681-20e5-41f0-b7d4-a36449b6a5f3",
+  "senderId" : "6d5fe72c-90c3-4f02-a173-02f410a37336",
+  "senderNickname" : "lwqqaq",
+  "receiverId" : "6d5fe72c-90c3-4f02-a173-02f410a37336",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83D\uDC4B",
+  "content" : "您已离开台位 ",
+  "timestamp" : 1772090642481,
+  "read" : true
+}, {
+  "id" : "374898c9-8c01-46ad-ab4f-0f99032fa8c4",
+  "senderId" : "cedde8ad-6fa6-4b7c-8605-388d5f320886",
+  "senderNickname" : "yxt",
+  "receiverId" : null,
+  "type" : "ACTION",
+  "icon" : "⚙️",
+  "content" : "离开了台位 C02",
+  "timestamp" : 1772090617682,
+  "read" : false
+}, {
+  "id" : "320ac344-9735-4e15-9f73-3f13e5d5b7c8",
+  "senderId" : "cedde8ad-6fa6-4b7c-8605-388d5f320886",
+  "senderNickname" : "yxt",
+  "receiverId" : "cedde8ad-6fa6-4b7c-8605-388d5f320886",
+  "type" : "NOTIFICATION",
+  "icon" : "\uD83D\uDC4B",
+  "content" : "您已离开台位 C02",
+  "timestamp" : 1772090617680,
+  "read" : true
+} ]

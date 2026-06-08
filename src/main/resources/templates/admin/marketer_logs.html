@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>营销操作审计 - 喝了么</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; }
+    </style>
+</head>
+<body class="min-h-screen p-4 pb-20">
+    <div class="max-w-lg mx-auto">
+        <div class="flex items-center gap-2 mb-6">
+            <a th:href="@{/home}" class="text-slate-400">←</a>
+            <h1 class="text-2xl font-bold text-pink-500">营销操作审计</h1>
+        </div>
+
+        <!-- Filter -->
+        <div class="bg-slate-900 rounded-2xl p-4 border border-slate-800 mb-6">
+            <form th:action="@{/admin/marketer-logs}" method="get" class="flex gap-2">
+                <select name="marketerId" class="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-pink-500">
+                    <option value="">-- 全部营销 --</option>
+                    <option th:each="m : ${marketers}" 
+                            th:value="${m.id}" 
+                            th:text="${m.nickname}" 
+                            th:selected="${m.id == selectedMarketerId}"></option>
+                </select>
+                <button type="submit" class="bg-pink-600 px-4 py-2 rounded-lg text-sm font-bold">筛选</button>
+            </form>
+        </div>
+
+        <div class="space-y-3">
+            <div th:each="log : ${logs}" class="bg-slate-900 rounded-xl p-4 border border-slate-800 flex gap-3 items-start">
+                <div class="text-xl" th:text="${log.icon != null ? log.icon : '⚙️'}">⚙️</div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-sm font-bold text-slate-300" th:text="${log.senderNickname}">营销名</span>
+                        <span class="text-[10px] text-slate-600" th:text="${#dates.format(new java.util.Date(log.timestamp), 'MM-dd HH:mm:ss')}">10-24 14:30:00</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed" th:text="${log.content}">生成了入场验证码: 8888</p>
+                </div>
+            </div>
+
+            <div th:if="${#lists.isEmpty(logs)}" class="text-center py-20 text-slate-500">
+                暂无相关操作记录
+            </div>
+        </div>
+    </div>
+</body>
+</html>

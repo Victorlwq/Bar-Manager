@@ -1,0 +1,142 @@
+<wxs src="../../utils/util.wxs" module="util" />
+<view class="container" wx:if="{{user}}">
+  <!-- 头部背景区域 -->
+  <view class="profile-header">
+    <view class="header-bg-wrapper">
+      <image class="header-bg" src="{{util.getImageUrl(user.album[0] || user.photoPath, baseUrl) || 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + user.nickname}}" mode="aspectFill"></image>
+      <view class="header-mask"></view>
+    </view>
+    
+    <view class="header-content">
+      <view class="avatar-wrapper">
+        <image class="avatar" src="{{util.getImageUrl(user.photoPath, baseUrl) || 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + user.nickname}}"></image>
+        <view wx:if="{{user.gender != null}}" class="gender-badge {{user.gender === 'MALE' ? 'male' : 'female'}}">
+          {{user.gender === 'MALE' ? '♂️' : '♀️'}}
+        </view>
+      </view>
+      
+      <view class="header-info">
+        <view class="nickname-row">
+          <text class="nickname">{{user.nickname}}</text>
+          <text class="role-tag-mini {{user.role}}">{{user.role === 'ADMIN' ? '管理员' : (user.role === 'MARKETER' ? '营销' : '玩家')}}</text>
+        </view>
+        <text class="user-id">ID: {{user.id ? user.id.substring(0, 8) : '******'}} · {{user.age}}岁</text>
+      </view>
+      
+      <navigator url="/pages/profile-edit/edit" class="header-edit-btn" wx:if="{{isOwn}}">编辑资料</navigator>
+    </view>
+  </view>
+
+  <view class="content-body">
+    <!-- 数据统计栏 (仅玩家) -->
+    <view class="stats-row card" wx:if="{{user.role === 'CUSTOMER'}}">
+      <view class="stat-item">
+        <text class="stat-value">{{user.joinCount || 0}}</text>
+        <text class="stat-label">入场次数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{user.switchCount || 0}}</text>
+        <text class="stat-label">换台次数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{user.verified ? '1' : '0'}}</text>
+        <text class="stat-label">今日通行</text>
+      </view>
+    </view>
+
+    <!-- 状态条 (仅玩家) -->
+    <view class="status-banner {{user.verified ? 'verified' : 'unverified'}} card" wx:if="{{user.role === 'CUSTOMER'}}">
+      <text class="status-icon">{{user.verified ? '✅' : '🔒'}}</text>
+      <text class="status-text">{{user.verified ? '今日已完成入场身份验证' : '今日尚未验证，功能受限'}}</text>
+      <navigator url="/pages/index/index" open-type="switchTab" class="go-verify" wx:if="{{!user.verified && isOwn}}">去验证</navigator>
+    </view>
+
+    <!-- 个人相册 -->
+    <view class="album-section card" wx:if="{{user.album && user.album.length > 0}}">
+      <view class="section-header">
+        <text class="section-title">个人展示 📸</text>
+        <text class="section-count">{{user.album.length}}/3</text>
+      </view>
+      <view class="album-grid">
+        <image wx:for="{{user.album}}" wx:key="*this" src="{{util.getImageUrl(item, baseUrl)}}" mode="aspectFill" class="album-img" bindtap="previewImageWithWatermark" data-url="{{item}}"></image>
+      </view>
+    </view>
+
+    <!-- 微信联系方式 (锁定/解锁逻辑同步 Web) -->
+    <view class="wechat-section card" wx:if="{{!isOwn}}">
+      <view class="wechat-header">
+        <text class="wechat-title">💬 微信联系方式</text>
+        <text class="wechat-id" wx:if="{{canSeeWechat}}">微信号: {{user.wechatId || '未设置'}}</text>
+      </view>
+      
+      <view class="wechat-content" wx:if="{{canSeeWechat}}">
+        <image class="qr-code-large" wx:if="{{user.wechatQrCode}}" src="{{util.getImageUrl(user.wechatQrCode, baseUrl)}}" bindtap="previewImageWithWatermark" data-url="{{user.wechatQrCode}}"></image>
+        <view class="qr-placeholder" wx:else>该用户尚未上传二维码</view>
+        <text class="wechat-tip">点击预览二维码，添加时请备注“喝了么”</text>
+      </view>
+      
+      <view class="wechat-locked" wx:else>
+        <text class="lock-icon">🔒</text>
+        <text class="lock-title">联系方式已隐藏</text>
+        <text class="lock-desc">您需要输入营销提供的验证码入场后，方可查看该用户的微信联系方式。</text>
+        <navigator url="/pages/index/index" open-type="switchTab" class="lock-btn">去验证入场</navigator>
+      </view>
+    </view>
+
+    <!-- 个人简介 -->
+    <view class="bio-section card">
+      <text class="section-title">个人简介</text>
+      <text class="bio-text">{{user.bio || '这个酒友很懒，什么都没写~'}}</text>
+    </view>
+
+    <!-- 其他基本信息 -->
+    <view class="info-list card">
+      <view class="info-item" wx:if="{{group}}">
+        <text class="label">🏢 所属营销组</text>
+        <text class="value highlight-orange">{{group.name}}</text>
+      </view>
+      <view class="info-item" wx:if="{{user.currentTableId}}">
+        <text class="label">🍷 当前台位</text>
+        <text class="value highlight-pink">{{user.currentTableId}}号桌</text>
+      </view>
+      <view class="info-item" wx:if="{{isOwn}}">
+        <text class="label">💬 我的微信号</text>
+        <text class="value highlight">{{user.wechatId || '未设置'}}</text>
+      </view>
+    </view>
+
+    <!-- 功能入口 (仅限本人) -->
+    <block wx:if="{{isOwn}}">
+      <view class="action-entrance card" wx:if="{{user.role === 'MARKETER' || user.role === 'ADMIN'}}">
+        <navigator url="/pages/marketing-dashboard/dashboard" class="entrance-link">
+          <text class="entrance-icon">💼</text>
+          <text class="entrance-text">营销工作台</text>
+          <text class="entrance-arrow">→</text>
+        </navigator>
+        <view class="divider" wx:if="{{user.role === 'ADMIN'}}"></view>
+        <navigator url="/pages/admin-dashboard/dashboard" class="entrance-link" wx:if="{{user.role === 'ADMIN'}}">
+          <text class="entrance-icon">🛡️</text>
+          <text class="entrance-text">管理员面板</text>
+          <text class="entrance-arrow">→</text>
+        </navigator>
+      </view>
+
+      <view class="message-entrance card">
+        <navigator url="/pages/messages/messages" class="entrance-link">
+          <text class="entrance-icon">🔔</text>
+          <text class="entrance-text">消息通知中心</text>
+          <text class="entrance-arrow">→</text>
+        </navigator>
+      </view>
+
+      <button class="logout-btn" bindtap="handleLogout">退出登录</button>
+    </block>
+  </view>
+
+  <!-- 大图水印预览 -->
+  <view class="watermark-modal" wx:if="{{showWatermark}}" bindtap="closeWatermark">
+    <canvas type="2d" id="watermarkCanvas" class="watermark-canvas" catchtap="stopBubble"></canvas>
+    <view class="watermark-tip">预览模式已开启水印保护</view>
+    <button class="save-watermark-btn" catchtap="saveWatermarkImage">保存图片</button>
+  </view>
+</view>

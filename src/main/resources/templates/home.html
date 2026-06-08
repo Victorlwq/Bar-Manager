@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首页 - 喝了么</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+    <!-- Top Bar -->
+    <div class="bg-slate-900 border-b border-slate-800 p-4 sticky top-0 z-10">
+        <div class="flex justify-between items-center max-w-lg mx-auto">
+            <h1 class="text-2xl font-bold text-pink-500">喝了么</h1>
+            <div th:if="${currentUser != null}">
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" class="text-slate-400 text-sm">退出</button>
+                </form>
+            </div>
+            <div th:if="${currentUser == null}">
+                <a th:href="@{/login}" class="text-pink-500 text-sm font-bold">登录</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Area -->
+    <div class="max-w-lg mx-auto p-4 space-y-6">
+        <!-- Error Alerts -->
+        <div th:if="${param.error}" class="bg-red-500/10 border border-red-500 text-red-500 p-4 rounded-xl text-sm flex items-center gap-3">
+            <span class="text-xl">⚠️</span>
+            <span th:switch="${param.error[0]}">
+                <span th:case="'marketingDisabled'">抱歉，营销查找功能暂时关闭</span>
+                <span th:case="'notSameGroup'">🚨 验证码无效：该营销不属于您所在的营销组</span>
+                <span th:case="*">操作失败：[[${param.error[0]}]]</span>
+            </span>
+        </div>
+
+        <!-- Marketing Hero Card for Marketers -->
+        <div th:if="${currentUser != null && currentUser.role.name() == 'MARKETER' && group != null}" class="bg-gradient-to-br from-indigo-900 to-slate-900 rounded-2xl p-6 border border-indigo-500/30 shadow-xl shadow-indigo-900/20">
+            <div class="flex justify-between items-start mb-4">
+                <div>
+                    <p class="text-[10px] text-indigo-400 font-bold uppercase tracking-wider">所属营销组</p>
+                    <h2 class="text-2xl font-black text-white" th:text="${group.name}">营销组名称</h2>
+                </div>
+                <div class="bg-indigo-500/20 px-2 py-1 rounded text-[10px] text-indigo-300 border border-indigo-500/30 font-bold">MARKETER</div>
+            </div>
+            <div class="bg-slate-950/50 rounded-xl p-4 border border-white/5 text-center">
+                <p class="text-[10px] text-slate-500 font-bold uppercase mb-1">专属邀请码</p>
+                <div class="text-4xl font-mono font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-violet-500 tracking-[0.2em] py-2" th:text="${group.code}">00000000</div>
+                <p class="text-[10px] text-slate-500 mt-2">长按代码可复制，分享给新玩家注册即可自动绑定</p>
+            </div>
+        </div>
+
+        <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800">
+            <div th:if="${currentUser != null}">
+                <h2 class="text-xl font-bold mb-2">欢迎，<span th:text="${currentUser.nickname}">用户</span></h2>
+                <p class="text-slate-400 text-sm">当前身份：<span th:text="${currentUser.role.name() == 'ADMIN' ? '管理员' : (currentUser.role.name() == 'MARKETER' ? '营销' : '玩家')}">玩家</span></p>
+            </div>
+            <div th:if="${currentUser == null}">
+                <h2 class="text-xl font-bold mb-2">欢迎来到喝了么</h2>
+                <p class="text-slate-400 text-sm mb-4">登录后体验完整功能</p>
+                <a th:href="@{/login}" class="block w-full py-3 bg-pink-600 text-white rounded-xl font-bold text-center shadow-lg shadow-pink-600/20">立即登录</a>
+            </div>
+            
+            <!-- Profile completion reminder -->
+            <div th:if="${currentUser != null && (#strings.isEmpty(currentUser.nickname) || (currentUser.photoPath == null && (currentUser.album == null || currentUser.album.isEmpty())))}" class="mt-4 p-3 bg-blue-500/10 border border-blue-500/30 rounded-xl flex items-center justify-between">
+                <span class="text-xs text-blue-400">完善个人资料，让大家认识你</span>
+                <a th:href="@{/profile/edit}" class="text-xs font-bold text-blue-500 underline">去设置</a>
+            </div>
+
+            <!-- Marketing group binding reminder -->
+            <div th:if="${currentUser != null && currentUser.role.name() == 'CUSTOMER' && currentUser.marketingGroupId == null}" class="mt-4 p-3 bg-red-500/10 border border-red-500/30 rounded-xl flex items-center justify-between">
+                <span class="text-xs text-red-400 font-bold">🚨 尚未绑定营销组，功能受限</span>
+                <a th:href="@{/profile/edit}" class="text-xs font-bold text-red-500 underline">去绑定</a>
+            </div>
+
+            <!-- Find Marketer for Everyone -->
+            <div class="mt-4">
+                <a th:href="@{/marketing/list}" class="block w-full py-3 bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 rounded-xl font-bold text-center text-sm">
+                    🔍 查找营销人员
+                </a>
+            </div>
+            
+            <!-- Verification for Customers -->
+            <div sec:authorize="hasRole('CUSTOMER')" class="mt-4 pt-4 border-t border-slate-800">
+                <div th:if="${currentUser != null && !currentUser.verified}" class="space-y-3">
+                    <p class="text-pink-500 text-sm font-bold">需输入营销验证码以入场：</p>
+                    <form th:action="@{/verify-code}" method="post" class="flex gap-2">
+                        <input type="text" name="code" placeholder="4位混合码" maxlength="4" required class="flex-1 px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:border-pink-500 text-white uppercase">
+                        <button type="submit" class="px-4 py-2 bg-pink-600 rounded-lg font-bold text-sm">验证</button>
+                    </form>
+                    <div th:if="${param.error != null && param.error[0] == 'invalidCode'}" class="text-red-500 text-xs mt-1">验证码无效或已过期</div>
+                </div>
+                <div th:if="${currentUser != null && currentUser.verified}" class="space-y-2">
+                    <div class="text-green-500 text-sm font-bold flex items-center gap-1">
+                        <span>✓ 已成功入场</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <div th:if="${currentTable}" class="flex-1 p-3 bg-pink-500/10 border border-pink-500/30 rounded-xl flex items-center justify-between">
+                            <span class="text-xs text-pink-400">在座：<span class="font-bold" th:text="${currentTable}">A01</span></span>
+                            <a th:href="@{'/tables/t/' + ${currentTableId}}" class="text-xs font-bold text-pink-500 underline">查看</a>
+                        </div>
+                        <a th:href="@{/marketing/players}" class="flex-1 p-3 bg-indigo-500/10 border border-indigo-500/30 rounded-xl flex items-center justify-between">
+                            <span class="text-xs text-indigo-400 font-bold">查看同组顾客</span>
+                            <span class="text-xs text-indigo-500">→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Feature Cards -->
+        <div class="grid grid-cols-2 gap-4">
+            <a th:href="@{/tables}" class="bg-slate-900 p-4 rounded-2xl border border-slate-800 text-center block">
+                <div class="w-12 h-12 bg-pink-500/20 rounded-full flex items-center justify-center mx-auto mb-2">
+                    <span class="text-pink-500 text-xl">🍻</span>
+                </div>
+                <div class="font-bold">浏览台位</div>
+            </a>
+            <a th:href="@{/my-profile}" class="bg-slate-900 p-4 rounded-2xl border border-slate-800 text-center block">
+                <div class="w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-2">
+                    <span class="text-blue-500 text-xl">👤</span>
+                </div>
+                <div class="font-bold">个人主页</div>
+            </a>
+        </div>
+        
+        <div sec:authorize="hasRole('ADMIN')" class="bg-slate-900 rounded-2xl p-6 border border-slate-800">
+            <h3 class="font-bold text-pink-500 mb-2">管理面板</h3>
+            <ul class="space-y-2 text-sm">
+                <li><a th:href="@{/admin/settings}" class="block p-2 bg-slate-800 rounded hover:bg-slate-700 transition">系统全局配置</a></li>
+                <li><a th:href="@{/admin/groups}" class="block p-2 bg-slate-800 rounded hover:bg-slate-700 transition font-bold text-pink-500">🏢 营销组架构管理</a></li>
+                <li><a th:href="@{/admin/marketer-logs}" class="block p-2 bg-slate-800 rounded hover:bg-slate-700 transition font-bold text-indigo-400">📊 营销操作审计</a></li>
+                <li><a th:href="@{/tables/manage}" class="block p-2 bg-slate-800 rounded hover:bg-slate-700 transition">今日台位设置</a></li>
+                <li><a th:href="@{/admin/marketing}" class="block p-2 bg-slate-800 rounded hover:bg-slate-700 transition">营销人员管理</a></li>
+                <li><a th:href="@{/admin/users}" class="block p-2 bg-slate-800 rounded hover:bg-slate-700 transition">所有用户管理</a></li>
+            </ul>
+        </div>
+        
+        <div sec:authorize="hasRole('MARKETER')" class="bg-slate-900 rounded-2xl p-6 border border-slate-800">
+            <h3 class="font-bold text-pink-500 mb-2">营销中心</h3>
+            <div class="space-y-2">
+                <a th:href="@{/marketing/dashboard}" class="block w-full py-2 bg-pink-600 rounded-lg font-bold text-center">进入工作台</a>
+                <a th:href="@{/tables/manage}" class="block w-full py-2 bg-slate-800 rounded-lg font-bold text-center text-sm border border-slate-700">今日台位设置</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="fixed bottom-0 left-0 right-0 bg-slate-900 border-t border-slate-800 p-2 flex justify-around items-center z-50">
+        <a th:href="@{/home}" class="flex flex-col items-center text-pink-500">
+            <span class="text-xl">🏠</span>
+            <span class="text-xs">首页</span>
+        </a>
+        <a th:href="@{/tables}" class="flex flex-col items-center text-slate-500">
+            <span class="text-xl">📊</span>
+            <span class="text-xs">台位</span>
+        </a>
+        <a th:href="@{/messages}" class="flex flex-col items-center text-slate-500 relative">
+            <span class="text-xl">🔔</span>
+            <span class="text-xs">消息</span>
+            <div th:if="${unreadCount != null && unreadCount > 0}" class="absolute top-0 right-1 w-2 h-2 bg-red-500 rounded-full"></div>
+        </a>
+        <a th:href="@{/my-profile}" class="flex flex-col items-center text-slate-500">
+            <span class="text-xl">👤</span>
+            <span class="text-xs">我的</span>
+        </a>
+    </div>
+</body>
+</html>

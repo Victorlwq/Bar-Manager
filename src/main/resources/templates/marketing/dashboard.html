@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>营销工作台 - 喝了么</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; }
+        .code-display { font-family: monospace; letter-spacing: 0.5em; }
+    </style>
+</head>
+<body class="min-h-screen p-4">
+    <div class="max-w-lg mx-auto">
+        <div class="flex items-center gap-2 mb-6">
+            <a href="javascript:history.back()" class="text-slate-400">←</a>
+            <h1 class="text-2xl font-bold text-pink-500">营销工作台</h1>
+        </div>
+
+        <!-- Marketing Hero Card (Sycned with Mini Program) -->
+        <div th:if="${group}" class="bg-gradient-to-br from-indigo-900 to-slate-900 rounded-3xl p-8 border border-indigo-500/30 shadow-2xl shadow-indigo-900/40 mb-8 overflow-hidden relative">
+             <div class="absolute -top-10 -right-10 w-40 h-40 bg-pink-500/10 blur-3xl rounded-full"></div>
+             <div class="relative z-10">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <p class="text-[10px] text-indigo-400 font-black uppercase tracking-[0.2em] mb-1">所属营销组 / GROUP</p>
+                        <h2 class="text-3xl font-black text-white" th:text="${group.name}">营销组名称</h2>
+                    </div>
+                    <div class="bg-indigo-500 text-white px-3 py-1 rounded-full text-[10px] font-black border border-indigo-400 shadow-lg shadow-indigo-500/20">MARKETER</div>
+                </div>
+                
+                <div class="bg-slate-950/60 rounded-2xl p-6 border border-white/5 backdrop-blur-sm">
+                    <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest text-center mb-2">专属邀请码 / INVITE CODE</p>
+                    <div class="text-5xl font-mono font-black text-center text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-indigo-500 to-violet-500 tracking-[0.1em] py-2" th:text="${group.code}">00000000</div>
+                    <div class="mt-4 pt-4 border-t border-white/5 flex justify-center items-center gap-4">
+                         <p class="text-[10px] text-slate-500 text-center">长按代码复制 · 新玩家注册必备</p>
+                    </div>
+                </div>
+             </div>
+        </div>
+
+        <div class="bg-slate-900 p-8 rounded-2xl border border-slate-800 text-center space-y-6">
+            <p class="text-slate-400">点击下方按钮生成一次性入场验证码</p>
+            
+            <div th:if="${code}" class="py-6 px-4 bg-slate-800 rounded-xl border-2 border-pink-500/50">
+                <div class="text-sm text-pink-500 mb-2 uppercase tracking-widest font-bold">入场验证码</div>
+                <div class="text-5xl font-black code-display text-white" th:text="${code}">8888</div>
+                <p class="text-xs text-slate-500 mt-4">该码5分钟内有效，仅限一人一次使用</p>
+            </div>
+
+            <form th:action="@{/marketing/generate-code}" method="post">
+                <button type="submit" class="w-full py-4 bg-pink-600 hover:bg-pink-700 rounded-xl font-bold text-lg transition duration-200 shadow-lg shadow-pink-600/20">生成新验证码</button>
+            </form>
+            
+            <div class="grid grid-cols-2 gap-4">
+                <a th:href="@{/marketing/players}" class="py-4 bg-slate-800 hover:bg-slate-700 rounded-xl font-bold text-sm border border-slate-700 transition duration-200">我的今日玩家</a>
+                <a th:href="@{/marketing/virtual-customers}" class="py-4 bg-slate-800 hover:bg-slate-700 rounded-xl font-bold text-sm border border-slate-700 transition duration-200">虚拟客户管理</a>
+            </div>
+            <a th:href="@{/marketing/performance}" class="block py-4 bg-indigo-600/20 text-indigo-400 hover:bg-indigo-600/30 rounded-xl font-bold text-sm border border-indigo-500/30 transition duration-200">业绩报表</a>
+        </div>
+        
+        <div class="mt-8 bg-slate-900 p-6 rounded-2xl border border-slate-800">
+            <h3 class="font-bold mb-4 flex items-center justify-between">
+                <span>同组营销成员</span>
+                <span th:if="${groupMarketers}" class="text-[10px] bg-blue-500/10 text-blue-400 px-2 py-0.5 rounded" th:text="${groupMarketers.size() + ' 人'}">0 人</span>
+            </h3>
+            <div class="grid grid-cols-4 gap-3">
+                <div th:each="m : ${groupMarketers}" class="flex flex-col items-center gap-1">
+                    <div class="relative">
+                        <img th:src="${m.photoPath != null ? m.photoPath : 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + m.nickname}" 
+                             class="w-10 h-10 rounded-full object-cover border border-slate-700"
+                             th:classappend="${m.id == marketer.id ? 'border-pink-500 ring-2 ring-pink-500/20' : ''}">
+                        <div th:if="${m.id == marketer.id}" class="absolute -bottom-1 -right-1 bg-pink-500 text-[8px] px-1 rounded text-white font-bold">我</div>
+                    </div>
+                    <span class="text-[10px] text-slate-400 truncate w-full text-center" th:text="${m.nickname}">昵称</span>
+                </div>
+                <div th:if="${#lists.isEmpty(groupMarketers)}" class="col-span-4 text-center py-4 text-xs text-slate-600 italic">暂无其他成员</div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

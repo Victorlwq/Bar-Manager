@@ -1,0 +1,74 @@
+<wxs src="../../utils/util.wxs" module="util" />
+<view class="container">
+  <view class="header">
+    <text class="title">完善个人资料</text>
+  </view>
+
+  <view class="form-card card">
+    <view class="avatar-section" bindtap="uploadAvatar">
+      <image class="avatar-preview" src="{{util.getImageUrl(user.photoPath, baseUrl) || 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + user.nickname}}"></image>
+      <text class="upload-tip">点击更换头像</text>
+    </view>
+
+    <view class="input-item">
+      <text class="label">昵称</text>
+      <input class="input" value="{{user.nickname}}" data-field="nickname" bindinput="inputChange" placeholder="设置昵称" />
+    </view>
+
+    <view class="input-item">
+      <text class="label">年龄</text>
+      <input class="input" type="number" value="{{user.age}}" data-field="age" bindinput="inputChange" placeholder="设置年龄" />
+    </view>
+
+    <view class="input-item">
+      <text class="label">微信号</text>
+      <input class="input" value="{{user.wechatId}}" data-field="wechatId" bindinput="inputChange" placeholder="方便大家联系你" />
+    </view>
+
+    <view class="input-item">
+      <text class="label">性别</text>
+      <radio-group class="radio-group" data-field="gender" bindchange="inputChange">
+        <label class="radio-label">
+          <radio value="MALE" checked="{{user.gender === 'MALE'}}" color="#ec4899" />帅哥
+        </label>
+        <label class="radio-label">
+          <radio value="FEMALE" checked="{{user.gender === 'FEMALE'}}" color="#ec4899" />美女
+        </label>
+      </radio-group>
+    </view>
+
+    <view class="input-item">
+      <text class="label">个人简介</text>
+      <textarea class="textarea" value="{{user.bio}}" data-field="bio" bindinput="inputChange" placeholder="介绍一下你自己..." />
+    </view>
+  </view>
+
+  <view class="album-section card">
+    <view class="section-header">
+      <text class="section-title">展示相册 (最多3张)</text>
+      <text class="clear-btn" bindtap="clearAlbum">清空</text>
+    </view>
+    <view class="album-grid">
+      <image wx:for="{{user.album}}" wx:key="*this" class="album-item" src="{{util.getImageUrl(item, baseUrl)}}"></image>
+      <view class="album-add" bindtap="uploadAlbum" wx:if="{{!user.album || user.album.length < 3}}">+</view>
+    </view>
+  </view>
+
+  <view class="qr-section card">
+    <text class="section-title">微信二维码</text>
+    <view class="qr-box" bindtap="uploadQr">
+      <image wx:if="{{user.wechatQrCode}}" class="qr-preview" src="{{util.getImageUrl(user.wechatQrCode, baseUrl)}}"></image>
+      <view wx:else class="qr-placeholder">点击上传二维码</view>
+    </view>
+  </view>
+
+  <view class="group-section card" wx:if="{{user.role === 'CUSTOMER' && !user.marketingGroupId}}">
+    <text class="section-title">营销组绑定</text>
+    <view class="input-row">
+      <input class="input" placeholder="输入8位营销组代码" maxlength="8" bindinput="inputGroupCode" />
+      <button class="bind-btn btn-primary" bindtap="handleBindGroup">绑定</button>
+    </view>
+  </view>
+
+  <button class="save-btn btn-primary" bindtap="handleSave">保存更新</button>
+</view>

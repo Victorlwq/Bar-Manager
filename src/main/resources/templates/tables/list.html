@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${currentGroup != null ? currentGroup.name + ' 精选台位，今晚不见不散！ - 喝了么' : '浏览现场台位 - 喝了么'}">台位列表 - 喝了么</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; }
+    </style>
+</head>
+<body class="min-h-screen p-4 pb-20">
+    <div class="max-w-lg mx-auto">
+        <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-2">
+                <a th:href="@{/home}" class="text-slate-400">←</a>
+                <h1 class="text-2xl font-bold text-pink-500" th:text="${currentGroup != null ? currentGroup.name + ' 台位' : '选择台位'}">选择台位</h1>
+            </div>
+            <div class="text-right" th:if="${currentUser != null && currentUser.role != null}">
+                <div class="text-xs text-slate-500">换台次数: <span th:text="${currentUser.switchCount}">0</span></div>
+                <div class="flex flex-col items-end gap-1 mt-1">
+                    <a th:if="${currentUser.role.name().equals('ADMIN') || currentUser.role.name().equals('MARKETER')}" 
+                       th:href="@{/tables/manage}" 
+                       class="inline-block text-[10px] bg-pink-600 text-white px-2 py-1 rounded font-bold">
+                       + 新增/管理
+                    </a>
+                </div>
+            </div>
+            <div class="text-right flex items-center gap-2" th:if="${currentUser == null}">
+                <a th:href="@{/login}" class="inline-block bg-slate-800 text-white px-4 py-1.5 rounded-full font-bold text-sm border border-slate-700">登录</a>
+                <a th:href="@{/register(groupId=${groupId})}" class="inline-block bg-pink-600 text-white px-4 py-1.5 rounded-full font-bold text-sm">注册</a>
+            </div>
+        </div>
+
+        <div th:if="${param.error}" class="bg-red-500/10 border border-red-500 text-red-500 p-4 rounded-xl mb-6 text-sm flex items-center gap-3">
+            <span class="text-xl">⚠️</span>
+            <span th:switch="${param.error[0]}">
+                <span th:case="'NOT_VERIFIED'">未验证身份，请先输入营销码</span>
+                <span th:case="'TABLE_FULL'">该台位已满</span>
+                <span th:case="'MAX_SWITCHES_REACHED'">已达到最大换台次数限制</span>
+                <span th:case="'NOT_YOUR_MARKETER_TABLE'">您只能加入所属营销创建的台位</span>
+                <span th:case="'ADMIN_CANNOT_JOIN'">管理员无法加入台位</span>
+                <span th:case="*">操作失败：[[${param.error[0]}]]</span>
+            </span>
+        </div>
+
+        <!-- Tourist Welcome / Login Prompt -->
+        <div th:if="${currentUser == null && tables.empty}" class="bg-gradient-to-r from-pink-600/20 to-indigo-600/20 border border-pink-500/30 text-slate-200 p-6 rounded-2xl mb-6 text-center">
+            <div class="text-2xl mb-2">✨</div>
+            <h3 class="font-bold text-lg mb-1">发现更多酒友</h3>
+            <p class="text-xs opacity-70 mb-4">登录后即可看到您所属营销组的所有台位，并与大家互动</p>
+            <div class="flex gap-4">
+                <a th:href="@{/login}" class="flex-1 py-2.5 bg-pink-600 text-white rounded-xl font-bold text-sm">登录</a>
+                <a th:href="@{/register(groupId=${groupId})}" class="flex-1 py-2.5 bg-slate-800 text-slate-300 border border-slate-700 rounded-xl font-bold text-sm">注册</a>
+            </div>
+        </div>
+
+        <!-- Small welcome for guests visiting via share link -->
+        <div th:if="${currentUser == null && !tables.empty}" class="bg-pink-600/10 border border-pink-500/20 p-4 rounded-xl mb-6 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <span class="text-xl">👋</span>
+                <div class="text-left">
+                    <p class="text-xs font-bold text-pink-500">欢迎访问游客视图</p>
+                    <p class="text-[10px] text-slate-400">登录或注册后可申请加入台位并互动</p>
+                </div>
+            </div>
+            <div class="flex gap-2">
+                <a th:href="@{/login}" class="px-3 py-1.5 bg-slate-800 text-slate-300 border border-slate-700 rounded-lg font-bold text-xs">登录</a>
+                <a th:href="@{/register(groupId=${groupId})}" class="px-3 py-1.5 bg-pink-600 text-white rounded-lg font-bold text-xs">注册</a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4">
+            <!-- Add Table Card for Admin/Marketer -->
+            <a th:if="${currentUser != null && currentUser.role != null && (currentUser.role.name().equals('ADMIN') || currentUser.role.name().equals('MARKETER'))}" 
+               th:href="@{/tables/manage}"
+               class="bg-slate-900/50 rounded-2xl p-6 border-2 border-dashed border-slate-800 flex flex-col items-center justify-center gap-2 hover:border-pink-500/50 transition-all active:scale-95">
+                <div class="w-10 h-10 rounded-full bg-pink-500/10 flex items-center justify-center">
+                    <span class="text-pink-500 text-xl">+</span>
+                </div>
+                <span class="text-xs text-slate-500 font-bold uppercase tracking-wider">新增今日台位</span>
+            </a>
+
+            <div th:each="table : ${tables}" class="bg-slate-900 rounded-2xl p-5 border border-slate-800 flex justify-between items-center hover:border-pink-500/50 transition-colors">
+                <a th:href="@{'/tables/t/' + ${table.id}(groupId=${groupId})}" class="flex-1">
+                    <h3 class="text-lg font-bold" th:text="${table.tableNumber + ' ' + table.name}">A01 豪华大卡</h3>
+                    <div class="text-[10px] text-slate-500 mb-1 flex items-center gap-1">
+                        <span th:if="${table.marketingGroupId != null && groupNames[table.marketingGroupId] != null}" class="bg-blue-500/20 text-blue-400 px-1 rounded" th:text="${groupNames[table.marketingGroupId]}">组名</span>
+                        <span>营销:</span>
+                        <a th:href="@{'/profile/' + ${table.ownerId}(groupId=${groupId})}" class="text-pink-500/80 font-medium hover:underline" th:text="${table.ownerNickname}">系统</a>
+                    </div>
+                    <div class="text-sm text-slate-500">
+                        容量: <span th:text="${table.capacity}">8</span> 人 | 
+                        当前: <span class="text-pink-500 font-bold" th:text="${customerCounts[table.id]}">0</span> 人
+                    </div>
+                </a>
+                
+                <div th:if="${currentUser != null && currentUser.role != null}" class="ml-4">
+                    <form th:if="${!currentUser.role.name().equals('ADMIN')}" th:action="@{/tables/join}" method="post">
+                        <input type="hidden" name="tableId" th:value="${table.id}">
+                        <input type="hidden" name="groupId" th:value="${groupId}">
+                        <button type="submit" 
+                                th:disabled="${currentUser.role.name().equals('CUSTOMER') && customerCounts[table.id] >= table.capacity && table.id != currentUser.currentTableId}"
+                                th:class="${table.id == currentUser.currentTableId ? 'bg-pink-600/20 text-pink-500 border border-pink-500/50' : 'bg-pink-600'} + ' px-6 py-2 rounded-full font-bold text-sm disabled:opacity-50 disabled:bg-slate-800'"
+                                th:text="${table.id == currentUser.currentTableId ? '已在台' : '加入'}">
+                            加入
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div th:if="${#lists.isEmpty(tables)}" class="text-center py-20 bg-slate-900/50 rounded-2xl border border-dashed border-slate-800">
+            <div class="text-4xl mb-4">🍺</div>
+            <p class="text-slate-500">目前还没有台位哦</p>
+            <p class="text-slate-600 text-xs mt-1">稍后再来看看吧</p>
+        </div>
+
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="fixed bottom-0 left-0 right-0 bg-slate-900 border-t border-slate-800 p-2 flex justify-around items-center z-50">
+        <a th:href="@{/home}" class="flex flex-col items-center text-slate-500">
+            <span class="text-xl">🏠</span>
+            <span class="text-xs">首页</span>
+        </a>
+        <a th:href="@{/tables}" class="flex flex-col items-center text-pink-500">
+            <span class="text-xl">📊</span>
+            <span class="text-xs">台位</span>
+        </a>
+        <a th:href="@{/messages}" class="flex flex-col items-center text-slate-500 relative">
+            <span class="text-xl">🔔</span>
+            <span class="text-xs">消息</span>
+            <div th:if="${unreadCount != null && unreadCount > 0}" class="absolute top-0 right-1 w-2 h-2 bg-red-500 rounded-full"></div>
+        </a>
+        <a th:href="@{/my-profile}" class="flex flex-col items-center text-slate-500">
+            <span class="text-xl">👤</span>
+            <span class="text-xs">我的</span>
+        </a>
+    </div>
+    <script th:inline="javascript">
+        // 自动更新 URL 以包含 groupId，确保微信原生转发也能带上组信息
+        (function() {
+            const groupId = /*[[${groupId}]]*/ null;
+            if (groupId) {
+                const url = new URL(window.location.href);
+                if (!url.searchParams.has('groupId')) {
+                    url.searchParams.set('groupId', groupId);
+                    window.history.replaceState({}, '', url.toString());
+                }
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>喝了么 - DrinkOrNot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        .neon-text {
+            text-shadow: 0 0 10px #f472b6, 0 0 20px #f472b6;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-4">
+    <div class="text-center">
+        <h1 class="text-6xl font-extrabold mb-4 neon-text">喝了么</h1>
+        <p class="text-xl text-slate-400 mb-8">DrinkOrNot - 酒吧社交新玩法</p>
+        
+        <div class="space-y-4 w-full max-w-xs mx-auto">
+            <a th:href="@{/login}" class="block w-full py-3 px-6 bg-pink-600 hover:bg-pink-700 rounded-full font-bold text-lg transition duration-200">登录</a>
+            <a th:href="@{/register}" class="block w-full py-3 px-6 bg-slate-800 hover:bg-slate-700 rounded-full font-bold text-lg transition duration-200 border border-slate-700">注册</a>
+        </div>
+    </div>
+    
+    <div class="mt-12 text-slate-500 text-sm">
+        寻找你的灵魂酒友
+    </div>
+</body>
+</html>

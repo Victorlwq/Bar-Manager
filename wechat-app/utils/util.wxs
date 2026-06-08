@@ -1,0 +1,11 @@
+
+var getImageUrl = function(url, baseUrl) {
+  if (!url) return '';
+  if (url.indexOf('http') === 0) return url;
+  if (url.indexOf('data:') === 0) return url;
+  return baseUrl + url;
+};
+
+module.exports = {
+  getImageUrl: getImageUrl
+};

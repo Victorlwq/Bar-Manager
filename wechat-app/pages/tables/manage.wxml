@@ -1,0 +1,57 @@
+<view class="container">
+  <view class="header">
+    <text class="title">全场台位管理</text>
+    <view class="header-btns">
+      <button class="reset-btn" bindtap="handleResetAll" wx:if="{{isAdmin}}">重置全场</button>
+      <button class="add-btn" bindtap="showAddModal">+ 新增台位</button>
+    </view>
+  </view>
+
+  <view class="table-list">
+    <view class="table-card card" wx:for="{{tables}}" wx:key="id">
+      <view class="table-main">
+        <view class="table-info">
+          <text class="table-id">{{item.id}}</text>
+          <text class="table-name">{{item.name}}</text>
+          <text class="table-capacity">容量: {{item.capacity}}人</text>
+        </view>
+        <view class="table-owner">
+          <text class="owner-label">所有者:</text>
+          <text class="owner-name {{item.ownerId ? 'clickable' : ''}}" bindtap="{{item.ownerId ? 'goToProfile' : ''}}" data-id="{{item.ownerId}}">{{item.ownerNickname || '公共'}}</text>
+        </view>
+      </view>
+      <view class="table-actions">
+        <button class="action-btn manage" bindtap="goToDetail" data-id="{{item.id}}">管理玩家</button>
+        <button class="action-btn edit" bindtap="showEditModal" data-table="{{item}}">修改容量</button>
+        <button class="action-btn delete" bindtap="handleDelete" data-id="{{item.id}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 新增/编辑弹窗 -->
+  <view class="modal" wx:if="{{showModal}}">
+    <view class="modal-content card">
+      <text class="modal-title">{{isEdit ? '编辑台位: ' + currentTable.id : '新增台位'}}</text>
+      
+      <view class="form-item" wx:if="{{!isEdit}}">
+        <text class="form-label">台位ID (如: A01)</text>
+        <input class="modal-input" placeholder="输入台位ID" bindinput="inputTableId" value="{{newTableId}}" />
+      </view>
+
+      <view class="form-item" wx:if="{{!isEdit}}">
+        <text class="form-label">名称 (如: 卡座1)</text>
+        <input class="modal-input" placeholder="输入名称" bindinput="inputTableName" value="{{newTableName}}" />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">容量 (人数)</text>
+        <input class="modal-input" type="number" placeholder="输入容量" bindinput="inputCapacity" value="{{newCapacity}}" />
+      </view>
+
+      <view class="modal-btns">
+        <button class="modal-btn cancel" bindtap="hideModal">取消</button>
+        <button class="modal-btn confirm" bindtap="handleSubmit">{{isEdit ? '保存' : '创建'}}</button>
+      </view>
+    </view>
+  </view>
+</view>

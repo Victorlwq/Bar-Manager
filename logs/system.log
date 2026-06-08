@@ -1,0 +1,2398 @@
+2026-03-18T03:28:42.012+08:00  INFO 39464 --- [main] org.example.DrinkOrNotApplication        : Starting DrinkOrNotApplication using Java 25.0.2 with PID 39464 (G:\DrinkOrNot\DrinkOrNot\target\classes started by Victo in G:\DrinkOrNot\DrinkOrNot)
+2026-03-18T03:28:42.021+08:00  INFO 39464 --- [main] org.example.DrinkOrNotApplication        : No active profile set, falling back to 1 default profile: "default"
+2026-03-18T03:28:42.632+08:00  INFO 39464 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-03-18T03:28:42.634+08:00  INFO 39464 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-18T03:28:42.786+08:00  INFO 39464 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 146 ms. Found 5 JPA repository interfaces.
+2026-03-18T03:28:42.802+08:00  INFO 39464 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-03-18T03:28:42.803+08:00  INFO 39464 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-03-18T03:28:42.816+08:00  INFO 39464 --- [main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface org.example.repository.MarketingGroupRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-03-18T03:28:42.816+08:00  INFO 39464 --- [main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface org.example.repository.MessageRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-03-18T03:28:42.816+08:00  INFO 39464 --- [main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface org.example.repository.SettingsRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-03-18T03:28:42.816+08:00  INFO 39464 --- [main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface org.example.repository.TableRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-03-18T03:28:42.816+08:00  INFO 39464 --- [main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface org.example.repository.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-03-18T03:28:42.816+08:00  INFO 39464 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 4 ms. Found 0 Redis repository interfaces.
+2026-03-18T03:28:43.231+08:00  INFO 39464 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-03-18T03:28:43.241+08:00  INFO 39464 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-18T03:28:43.241+08:00  INFO 39464 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.26]
+2026-03-18T03:28:43.283+08:00  INFO 39464 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-03-18T03:28:43.283+08:00  INFO 39464 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1227 ms
+2026-03-18T03:28:43.393+08:00  INFO 39464 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-03-18T03:28:43.448+08:00  INFO 39464 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.2.Final
+2026-03-18T03:28:43.477+08:00  INFO 39464 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-03-18T03:28:43.699+08:00  INFO 39464 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-18T03:28:43.720+08:00  INFO 39464 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-03-18T03:28:43.851+08:00  INFO 39464 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2976ef56
+2026-03-18T03:28:43.852+08:00  INFO 39464 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-03-18T03:28:44.507+08:00  INFO 39464 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-03-18T03:28:44.584+08:00  INFO 39464 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-18T03:28:44.711+08:00  INFO 39464 --- [main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-18T03:28:45.388+08:00  WARN 39464 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-18T03:28:45.398+08:00  INFO 39464 --- [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userService
+2026-03-18T03:28:45.456+08:00  INFO 39464 --- [main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page template: index
+2026-03-18T03:28:45.811+08:00  INFO 39464 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-03-18T03:28:45.813+08:00  INFO 39464 --- [main] o.s.a.r.c.CachingConnectionFactory       : Attempting to connect to: [localhost:5672]
+2026-03-18T03:28:45.866+08:00  INFO 39464 --- [main] o.s.a.r.c.CachingConnectionFactory       : Created new connection: rabbitConnectionFactory#747795d7:0/SimpleConnection@320d98f5 [delegate=amqp://guest@127.0.0.1:5672/, localPort=62305]
+2026-03-18T03:28:45.915+08:00  INFO 39464 --- [main] org.example.DrinkOrNotApplication        : Started DrinkOrNotApplication in 4.266 seconds (process running for 4.777)
+2026-03-18T03:28:45.920+08:00  INFO 39464 --- [main] o.example.service.DataMigrationService   : Starting data migration check...
+2026-03-18T03:28:45.950+08:00 DEBUG 39464 --- [main] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        `users` u1_0
+2026-03-18T03:28:45.955+08:00 DEBUG 39464 --- [main] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        `marketing_groups` mg1_0
+2026-03-18T03:28:45.956+08:00 DEBUG 39464 --- [main] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        `users` u1_0
+2026-03-18T03:28:45.957+08:00 DEBUG 39464 --- [main] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        `table_spots` ts1_0
+2026-03-18T03:28:46.004+08:00 DEBUG 39464 --- [main] org.hibernate.SQL                        : 
+    select
+        ts1_0.`id`,
+        ts1_0.`capacity`,
+        ts1_0.`marketing_group_id`,
+        ts1_0.`name`,
+        oui1_0.`table_id`,
+        oui1_0.`user_id`,
+        ts1_0.`owner_id`,
+        ts1_0.`owner_nickname`,
+        ts1_0.`table_number` 
+    from
+        `table_spots` ts1_0 
+    left join
+        `table_spot_occupants` oui1_0 
+            on ts1_0.`id`=oui1_0.`table_id` 
+    where
+        ts1_0.`id`=?
+2026-03-18T03:28:46.017+08:00 DEBUG 39464 --- [main] org.hibernate.SQL                        : 
+    select
+        ts1_0.`id`,
+        ts1_0.`capacity`,
+        ts1_0.`marketing_group_id`,
+        ts1_0.`name`,
+        oui1_0.`table_id`,
+        oui1_0.`user_id`,
+        ts1_0.`owner_id`,
+        ts1_0.`owner_nickname`,
+        ts1_0.`table_number` 
+    from
+        `table_spots` ts1_0 
+    left join
+        `table_spot_occupants` oui1_0 
+            on ts1_0.`id`=oui1_0.`table_id` 
+    where
+        ts1_0.`id`=?
+2026-03-18T03:28:46.018+08:00  INFO 39464 --- [main] o.example.service.DataMigrationService   : Migrated 2 tables
+2026-03-18T03:28:46.023+08:00 DEBUG 39464 --- [main] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        `messages` m1_0
+2026-03-18T03:28:46.026+08:00 DEBUG 39464 --- [main] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        `admin_settings` as1_0
+2026-03-18T03:28:46.044+08:00 DEBUG 39464 --- [main] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:28:46.050+08:00 DEBUG 39464 --- [main] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:28:46.052+08:00 DEBUG 39464 --- [main] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:28:46.055+08:00 DEBUG 39464 --- [main] org.hibernate.SQL                        : 
+    select
+        as1_0.`id`,
+        as1_0.`code_valid_minutes`,
+        as1_0.`last_business_date`,
+        as1_0.`marketing_search_enabled`,
+        as1_0.`marketing_visibility`,
+        as1_0.`max_switches` 
+    from
+        `admin_settings` as1_0 
+    where
+        as1_0.`id`=?
+2026-03-18T03:28:46.345+08:00 DEBUG 39464 --- [main] org.hibernate.SQL                        : 
+    insert 
+    into
+        `table_spots`
+        (
+            `capacity`, `marketing_group_id`, `name`, `owner_id`, `owner_nickname`, `table_number`, `id`
+        ) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+2026-03-18T03:28:46.353+08:00 DEBUG 39464 --- [main] org.hibernate.SQL                        : 
+    insert 
+    into
+        `table_spots`
+        (
+            `capacity`, `marketing_group_id`, `name`, `owner_id`, `owner_nickname`, `table_number`, `id`
+        ) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+2026-03-18T03:28:46.355+08:00 DEBUG 39464 --- [main] org.hibernate.SQL                        : 
+    insert 
+    into
+        `table_spot_occupants`
+        (
+            `table_id`, `user_id`
+        ) 
+    values
+        (?, ?)
+2026-03-18T03:28:46.356+08:00 DEBUG 39464 --- [main] org.hibernate.SQL                        : 
+    select
+        ts1_0.`id`,
+        ts1_0.`capacity`,
+        ts1_0.`marketing_group_id`,
+        ts1_0.`name`,
+        ts1_0.`owner_id`,
+        ts1_0.`owner_nickname`,
+        ts1_0.`table_number` 
+    from
+        `table_spots` ts1_0
+2026-03-18T03:28:46.362+08:00 DEBUG 39464 --- [main] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    left join
+        `user_historical_players` hpi1_0 
+            on u1_0.`id`=hpi1_0.`user_id` 
+    where
+        u1_0.`id`=?
+2026-03-18T03:28:46.367+08:00  INFO 39464 --- [main] o.example.service.DataMigrationService   : Data migration check completed.
+2026-03-18T03:28:56.789+08:00  INFO 39464 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-18T03:28:56.789+08:00  INFO 39464 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-18T03:28:56.790+08:00  INFO 39464 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-03-18T03:29:00.606+08:00 DEBUG 39464 --- [http-nio-8080-exec-4] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:00.609+08:00 DEBUG 39464 --- [http-nio-8080-exec-4] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:00.610+08:00 DEBUG 39464 --- [http-nio-8080-exec-4] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:03.848+08:00 DEBUG 39464 --- [http-nio-8080-exec-8] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:03.849+08:00 DEBUG 39464 --- [http-nio-8080-exec-8] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:03.850+08:00 DEBUG 39464 --- [http-nio-8080-exec-8] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:03.914+08:00 DEBUG 39464 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:03.915+08:00 DEBUG 39464 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:03.916+08:00 DEBUG 39464 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:03.953+08:00 DEBUG 39464 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:03.955+08:00 DEBUG 39464 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:03.956+08:00 DEBUG 39464 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:03.961+08:00 DEBUG 39464 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+    select
+        count(m1_0.`id`) 
+    from
+        `messages` m1_0 
+    where
+        m1_0.`receiver_id`=? 
+        and m1_0.`read`=0
+2026-03-18T03:29:03.965+08:00 DEBUG 39464 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:03.968+08:00 DEBUG 39464 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+    select
+        count(m1_0.`id`) 
+    from
+        `messages` m1_0 
+    where
+        m1_0.`receiver_id`=? 
+        and m1_0.`read`=0
+2026-03-18T03:29:04.115+08:00 DEBUG 39464 --- [http-nio-8080-exec-10] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:04.117+08:00 DEBUG 39464 --- [http-nio-8080-exec-10] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:04.118+08:00 DEBUG 39464 --- [http-nio-8080-exec-10] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:04.136+08:00 DEBUG 39464 --- [http-nio-8080-exec-10] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:04.138+08:00 DEBUG 39464 --- [http-nio-8080-exec-10] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:04.138+08:00 DEBUG 39464 --- [http-nio-8080-exec-10] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:04.141+08:00 DEBUG 39464 --- [http-nio-8080-exec-10] org.hibernate.SQL                        : 
+    select
+        count(m1_0.`id`) 
+    from
+        `messages` m1_0 
+    where
+        m1_0.`receiver_id`=? 
+        and m1_0.`read`=0
+2026-03-18T03:29:05.567+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:05.569+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:05.570+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:05.574+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:05.576+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:05.577+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:05.579+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        count(m1_0.`id`) 
+    from
+        `messages` m1_0 
+    where
+        m1_0.`receiver_id`=? 
+        and m1_0.`read`=0
+2026-03-18T03:29:05.584+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:05.588+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        ts1_0.`id`,
+        ts1_0.`capacity`,
+        ts1_0.`marketing_group_id`,
+        ts1_0.`name`,
+        ts1_0.`owner_id`,
+        ts1_0.`owner_nickname`,
+        ts1_0.`table_number` 
+    from
+        `table_spots` ts1_0
+2026-03-18T03:29:05.589+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        oui1_0.`table_id`,
+        oui1_0.`user_id` 
+    from
+        `table_spot_occupants` oui1_0 
+    where
+        oui1_0.`table_id`=?
+2026-03-18T03:29:05.590+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        oui1_0.`table_id`,
+        oui1_0.`user_id` 
+    from
+        `table_spot_occupants` oui1_0 
+    where
+        oui1_0.`table_id`=?
+2026-03-18T03:29:05.596+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    delete 
+    from
+        `table_spot_occupants` 
+    where
+        `table_id`=?
+2026-03-18T03:29:05.598+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    delete 
+    from
+        `table_spots` 
+    where
+        `id`=?
+2026-03-18T03:29:05.599+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    delete 
+    from
+        `table_spots` 
+    where
+        `id`=?
+2026-03-18T03:29:05.611+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        ts1_0.`id`,
+        ts1_0.`capacity`,
+        ts1_0.`marketing_group_id`,
+        ts1_0.`name`,
+        ts1_0.`owner_id`,
+        ts1_0.`owner_nickname`,
+        ts1_0.`table_number` 
+    from
+        `table_spots` ts1_0
+2026-03-18T03:29:05.615+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0
+2026-03-18T03:29:05.616+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:05.617+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:05.617+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:05.618+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:05.627+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        as1_0.`id`,
+        as1_0.`code_valid_minutes`,
+        as1_0.`last_business_date`,
+        as1_0.`marketing_search_enabled`,
+        as1_0.`marketing_visibility`,
+        as1_0.`max_switches` 
+    from
+        `admin_settings` as1_0 
+    where
+        as1_0.`id`=?
+2026-03-18T03:29:05.633+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    update
+        `admin_settings` 
+    set
+        `code_valid_minutes`=?,
+        `last_business_date`=?,
+        `marketing_search_enabled`=?,
+        `marketing_visibility`=?,
+        `max_switches`=? 
+    where
+        `id`=?
+2026-03-18T03:29:05.641+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        ts1_0.`id`,
+        ts1_0.`capacity`,
+        ts1_0.`marketing_group_id`,
+        ts1_0.`name`,
+        ts1_0.`owner_id`,
+        ts1_0.`owner_nickname`,
+        ts1_0.`table_number` 
+    from
+        `table_spots` ts1_0
+2026-03-18T03:29:05.645+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        mg1_0.`id`,
+        mg1_0.`code`,
+        mg1_0.`name` 
+    from
+        `marketing_groups` mg1_0
+2026-03-18T03:29:05.646+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        mi1_0.`group_id`,
+        mi1_0.`marketer_id` 
+    from
+        `marketing_group_marketers` mi1_0 
+    where
+        mi1_0.`group_id`=?
+2026-03-18T03:29:06.890+08:00 DEBUG 39464 --- [http-nio-8080-exec-1] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:06.892+08:00 DEBUG 39464 --- [http-nio-8080-exec-1] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:06.893+08:00 DEBUG 39464 --- [http-nio-8080-exec-1] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:06.897+08:00 DEBUG 39464 --- [http-nio-8080-exec-1] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:06.898+08:00 DEBUG 39464 --- [http-nio-8080-exec-1] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:06.899+08:00 DEBUG 39464 --- [http-nio-8080-exec-1] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:06.900+08:00 DEBUG 39464 --- [http-nio-8080-exec-1] org.hibernate.SQL                        : 
+    select
+        count(m1_0.`id`) 
+    from
+        `messages` m1_0 
+    where
+        m1_0.`receiver_id`=? 
+        and m1_0.`read`=0
+2026-03-18T03:29:06.904+08:00 DEBUG 39464 --- [http-nio-8080-exec-1] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:06.907+08:00 DEBUG 39464 --- [http-nio-8080-exec-1] org.hibernate.SQL                        : 
+    select
+        ts1_0.`id`,
+        ts1_0.`capacity`,
+        ts1_0.`marketing_group_id`,
+        ts1_0.`name`,
+        ts1_0.`owner_id`,
+        ts1_0.`owner_nickname`,
+        ts1_0.`table_number` 
+    from
+        `table_spots` ts1_0
+2026-03-18T03:29:07.006+08:00 DEBUG 39464 --- [http-nio-8080-exec-7] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:07.007+08:00 DEBUG 39464 --- [http-nio-8080-exec-7] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:07.008+08:00 DEBUG 39464 --- [http-nio-8080-exec-7] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:07.015+08:00 DEBUG 39464 --- [http-nio-8080-exec-7] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:07.017+08:00 DEBUG 39464 --- [http-nio-8080-exec-7] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:07.018+08:00 DEBUG 39464 --- [http-nio-8080-exec-7] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:07.020+08:00 DEBUG 39464 --- [http-nio-8080-exec-7] org.hibernate.SQL                        : 
+    select
+        count(m1_0.`id`) 
+    from
+        `messages` m1_0 
+    where
+        m1_0.`receiver_id`=? 
+        and m1_0.`read`=0
+2026-03-18T03:29:10.892+08:00 DEBUG 39464 --- [http-nio-8080-exec-3] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:10.894+08:00 DEBUG 39464 --- [http-nio-8080-exec-3] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:10.894+08:00 DEBUG 39464 --- [http-nio-8080-exec-3] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:10.897+08:00 DEBUG 39464 --- [http-nio-8080-exec-3] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:10.897+08:00 DEBUG 39464 --- [http-nio-8080-exec-3] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:10.899+08:00 DEBUG 39464 --- [http-nio-8080-exec-3] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:10.900+08:00 DEBUG 39464 --- [http-nio-8080-exec-3] org.hibernate.SQL                        : 
+    select
+        count(m1_0.`id`) 
+    from
+        `messages` m1_0 
+    where
+        m1_0.`receiver_id`=? 
+        and m1_0.`read`=0
+2026-03-18T03:29:10.906+08:00 DEBUG 39464 --- [http-nio-8080-exec-3] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:10.912+08:00 DEBUG 39464 --- [http-nio-8080-exec-3] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        `table_spots` ts1_0 
+    where
+        ts1_0.`id`=?
+2026-03-18T03:29:10.914+08:00 DEBUG 39464 --- [http-nio-8080-exec-3] org.hibernate.SQL                        : 
+    select
+        ts1_0.`id`,
+        ts1_0.`capacity`,
+        ts1_0.`marketing_group_id`,
+        ts1_0.`name`,
+        oui1_0.`table_id`,
+        oui1_0.`user_id`,
+        ts1_0.`owner_id`,
+        ts1_0.`owner_nickname`,
+        ts1_0.`table_number` 
+    from
+        `table_spots` ts1_0 
+    left join
+        `table_spot_occupants` oui1_0 
+            on ts1_0.`id`=oui1_0.`table_id` 
+    where
+        ts1_0.`id`=?
+2026-03-18T03:29:10.915+08:00 DEBUG 39464 --- [http-nio-8080-exec-3] org.hibernate.SQL                        : 
+    insert 
+    into
+        `table_spots`
+        (
+            `capacity`, `marketing_group_id`, `name`, `owner_id`, `owner_nickname`, `table_number`, `id`
+        ) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+2026-03-18T03:29:10.924+08:00 DEBUG 39464 --- [http-nio-8080-exec-3] org.hibernate.SQL                        : 
+    select
+        m1_0.`id`,
+        m1_0.`content`,
+        m1_0.`icon`,
+        m1_0.`read`,
+        m1_0.`receiver_id`,
+        m1_0.`sender_id`,
+        m1_0.`sender_nickname`,
+        m1_0.`timestamp`,
+        m1_0.`type` 
+    from
+        `messages` m1_0 
+    where
+        m1_0.`id`=?
+2026-03-18T03:29:10.926+08:00 DEBUG 39464 --- [http-nio-8080-exec-3] org.hibernate.SQL                        : 
+    insert 
+    into
+        `messages`
+        (
+            `content`, `icon`, `read`, `receiver_id`, `sender_id`, `sender_nickname`, `timestamp`, `type`, `id`
+        ) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-03-18T03:29:10.949+08:00 DEBUG 39464 --- [http-nio-8080-exec-4] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:10.950+08:00 DEBUG 39464 --- [http-nio-8080-exec-4] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:10.950+08:00 DEBUG 39464 --- [http-nio-8080-exec-4] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:10.952+08:00  INFO 39464 --- [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-1] org.example.service.LogConsumer          : Received log message from RabbitMQ: 新增了台位: A01 (123)
+2026-03-18T03:29:10.954+08:00  INFO 39464 --- [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-1] org.example.service.LogConsumer          : Successfully processed and ACKed message with tag: 1
+2026-03-18T03:29:10.954+08:00 DEBUG 39464 --- [http-nio-8080-exec-4] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:10.955+08:00 DEBUG 39464 --- [http-nio-8080-exec-4] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:10.956+08:00 DEBUG 39464 --- [http-nio-8080-exec-4] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:10.958+08:00 DEBUG 39464 --- [http-nio-8080-exec-4] org.hibernate.SQL                        : 
+    select
+        count(m1_0.`id`) 
+    from
+        `messages` m1_0 
+    where
+        m1_0.`receiver_id`=? 
+        and m1_0.`read`=0
+2026-03-18T03:29:10.960+08:00 DEBUG 39464 --- [http-nio-8080-exec-4] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:10.963+08:00 DEBUG 39464 --- [http-nio-8080-exec-4] org.hibernate.SQL                        : 
+    select
+        ts1_0.`id`,
+        ts1_0.`capacity`,
+        ts1_0.`marketing_group_id`,
+        ts1_0.`name`,
+        ts1_0.`owner_id`,
+        ts1_0.`owner_nickname`,
+        ts1_0.`table_number` 
+    from
+        `table_spots` ts1_0
+2026-03-18T03:29:10.964+08:00 DEBUG 39464 --- [http-nio-8080-exec-4] org.hibernate.SQL                        : 
+    select
+        oui1_0.`table_id`,
+        oui1_0.`user_id` 
+    from
+        `table_spot_occupants` oui1_0 
+    where
+        oui1_0.`table_id`=?
+2026-03-18T03:29:34.256+08:00 DEBUG 39464 --- [http-nio-8080-exec-6] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:34.258+08:00 DEBUG 39464 --- [http-nio-8080-exec-6] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:34.258+08:00 DEBUG 39464 --- [http-nio-8080-exec-6] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:34.262+08:00 DEBUG 39464 --- [http-nio-8080-exec-6] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:34.263+08:00 DEBUG 39464 --- [http-nio-8080-exec-6] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:34.264+08:00 DEBUG 39464 --- [http-nio-8080-exec-6] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:34.266+08:00 DEBUG 39464 --- [http-nio-8080-exec-6] org.hibernate.SQL                        : 
+    select
+        count(m1_0.`id`) 
+    from
+        `messages` m1_0 
+    where
+        m1_0.`receiver_id`=? 
+        and m1_0.`read`=0
+2026-03-18T03:29:34.268+08:00 DEBUG 39464 --- [http-nio-8080-exec-6] org.hibernate.SQL                        : 
+    select
+        ts1_0.`id`,
+        ts1_0.`capacity`,
+        ts1_0.`marketing_group_id`,
+        ts1_0.`name`,
+        oui1_0.`table_id`,
+        oui1_0.`user_id`,
+        ts1_0.`owner_id`,
+        ts1_0.`owner_nickname`,
+        ts1_0.`table_number` 
+    from
+        `table_spots` ts1_0 
+    left join
+        `table_spot_occupants` oui1_0 
+            on ts1_0.`id`=oui1_0.`table_id` 
+    where
+        ts1_0.`id`=?
+2026-03-18T03:29:34.272+08:00 DEBUG 39464 --- [http-nio-8080-exec-6] org.hibernate.SQL                        : 
+    delete 
+    from
+        `table_spots` 
+    where
+        `id`=?
+2026-03-18T03:29:34.281+08:00 DEBUG 39464 --- [http-nio-8080-exec-6] org.hibernate.SQL                        : 
+    select
+        m1_0.`id`,
+        m1_0.`content`,
+        m1_0.`icon`,
+        m1_0.`read`,
+        m1_0.`receiver_id`,
+        m1_0.`sender_id`,
+        m1_0.`sender_nickname`,
+        m1_0.`timestamp`,
+        m1_0.`type` 
+    from
+        `messages` m1_0 
+    where
+        m1_0.`id`=?
+2026-03-18T03:29:34.282+08:00 DEBUG 39464 --- [http-nio-8080-exec-6] org.hibernate.SQL                        : 
+    insert 
+    into
+        `messages`
+        (
+            `content`, `icon`, `read`, `receiver_id`, `sender_id`, `sender_nickname`, `timestamp`, `type`, `id`
+        ) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-03-18T03:29:34.291+08:00  INFO 39464 --- [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-1] org.example.service.LogConsumer          : Received log message from RabbitMQ: 删除了台位 null:A01
+2026-03-18T03:29:34.291+08:00  INFO 39464 --- [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-1] org.example.service.LogConsumer          : Successfully processed and ACKed message with tag: 2
+2026-03-18T03:29:34.295+08:00 DEBUG 39464 --- [http-nio-8080-exec-5] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:34.297+08:00 DEBUG 39464 --- [http-nio-8080-exec-5] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:34.297+08:00 DEBUG 39464 --- [http-nio-8080-exec-5] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:34.301+08:00 DEBUG 39464 --- [http-nio-8080-exec-5] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:34.302+08:00 DEBUG 39464 --- [http-nio-8080-exec-5] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:34.303+08:00 DEBUG 39464 --- [http-nio-8080-exec-5] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:34.305+08:00 DEBUG 39464 --- [http-nio-8080-exec-5] org.hibernate.SQL                        : 
+    select
+        count(m1_0.`id`) 
+    from
+        `messages` m1_0 
+    where
+        m1_0.`receiver_id`=? 
+        and m1_0.`read`=0
+2026-03-18T03:29:34.307+08:00 DEBUG 39464 --- [http-nio-8080-exec-5] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:34.311+08:00 DEBUG 39464 --- [http-nio-8080-exec-5] org.hibernate.SQL                        : 
+    select
+        ts1_0.`id`,
+        ts1_0.`capacity`,
+        ts1_0.`marketing_group_id`,
+        ts1_0.`name`,
+        ts1_0.`owner_id`,
+        ts1_0.`owner_nickname`,
+        ts1_0.`table_number` 
+    from
+        `table_spots` ts1_0
+2026-03-18T03:29:34.401+08:00 DEBUG 39464 --- [http-nio-8080-exec-8] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:34.403+08:00 DEBUG 39464 --- [http-nio-8080-exec-8] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:34.403+08:00 DEBUG 39464 --- [http-nio-8080-exec-8] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:34.410+08:00 DEBUG 39464 --- [http-nio-8080-exec-8] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:34.412+08:00 DEBUG 39464 --- [http-nio-8080-exec-8] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:34.412+08:00 DEBUG 39464 --- [http-nio-8080-exec-8] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:34.415+08:00 DEBUG 39464 --- [http-nio-8080-exec-8] org.hibernate.SQL                        : 
+    select
+        count(m1_0.`id`) 
+    from
+        `messages` m1_0 
+    where
+        m1_0.`receiver_id`=? 
+        and m1_0.`read`=0
+2026-03-18T03:29:35.378+08:00 DEBUG 39464 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:35.380+08:00 DEBUG 39464 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:35.380+08:00 DEBUG 39464 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:35.384+08:00 DEBUG 39464 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:35.385+08:00 DEBUG 39464 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:35.385+08:00 DEBUG 39464 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:35.387+08:00 DEBUG 39464 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+    select
+        count(m1_0.`id`) 
+    from
+        `messages` m1_0 
+    where
+        m1_0.`receiver_id`=? 
+        and m1_0.`read`=0
+2026-03-18T03:29:35.390+08:00 DEBUG 39464 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:35.393+08:00 DEBUG 39464 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+    select
+        ts1_0.`id`,
+        ts1_0.`capacity`,
+        ts1_0.`marketing_group_id`,
+        ts1_0.`name`,
+        ts1_0.`owner_id`,
+        ts1_0.`owner_nickname`,
+        ts1_0.`table_number` 
+    from
+        `table_spots` ts1_0
+2026-03-18T03:29:35.396+08:00 DEBUG 39464 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+    select
+        mg1_0.`id`,
+        mg1_0.`code`,
+        mg1_0.`name` 
+    from
+        `marketing_groups` mg1_0
+2026-03-18T03:29:35.397+08:00 DEBUG 39464 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+    select
+        mi1_0.`group_id`,
+        mi1_0.`marketer_id` 
+    from
+        `marketing_group_marketers` mi1_0 
+    where
+        mi1_0.`group_id`=?
+2026-03-18T03:29:35.901+08:00 DEBUG 39464 --- [http-nio-8080-exec-10] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:35.902+08:00 DEBUG 39464 --- [http-nio-8080-exec-10] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:35.903+08:00 DEBUG 39464 --- [http-nio-8080-exec-10] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:35.907+08:00 DEBUG 39464 --- [http-nio-8080-exec-10] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:35.908+08:00 DEBUG 39464 --- [http-nio-8080-exec-10] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:35.908+08:00 DEBUG 39464 --- [http-nio-8080-exec-10] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:35.910+08:00 DEBUG 39464 --- [http-nio-8080-exec-10] org.hibernate.SQL                        : 
+    select
+        count(m1_0.`id`) 
+    from
+        `messages` m1_0 
+    where
+        m1_0.`receiver_id`=? 
+        and m1_0.`read`=0
+2026-03-18T03:29:35.912+08:00 DEBUG 39464 --- [http-nio-8080-exec-10] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:35.913+08:00 DEBUG 39464 --- [http-nio-8080-exec-10] org.hibernate.SQL                        : 
+    select
+        count(m1_0.`id`) 
+    from
+        `messages` m1_0 
+    where
+        m1_0.`receiver_id`=? 
+        and m1_0.`read`=0
+2026-03-18T03:29:36.604+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:36.605+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:36.606+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:36.609+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:36.610+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:36.611+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:36.613+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        count(m1_0.`id`) 
+    from
+        `messages` m1_0 
+    where
+        m1_0.`receiver_id`=? 
+        and m1_0.`read`=0
+2026-03-18T03:29:36.615+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:36.619+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        m1_0.`id`,
+        m1_0.`content`,
+        m1_0.`icon`,
+        m1_0.`read`,
+        m1_0.`receiver_id`,
+        m1_0.`sender_id`,
+        m1_0.`sender_nickname`,
+        m1_0.`timestamp`,
+        m1_0.`type` 
+    from
+        `messages` m1_0 
+    where
+        m1_0.`receiver_id`=? 
+    order by
+        m1_0.`timestamp` desc
+2026-03-18T03:29:36.620+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        count(m1_0.`id`) 
+    from
+        `messages` m1_0 
+    where
+        m1_0.`receiver_id`=? 
+        and m1_0.`read`=0
+2026-03-18T03:29:36.626+08:00 DEBUG 39464 --- [http-nio-8080-exec-9] org.hibernate.SQL                        : 
+    update
+        `messages` m1_0 
+    set
+        `read`=1 
+    where
+        m1_0.`receiver_id`=?
+2026-03-18T03:29:38.175+08:00 DEBUG 39464 --- [http-nio-8080-exec-1] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:38.176+08:00 DEBUG 39464 --- [http-nio-8080-exec-1] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:38.177+08:00 DEBUG 39464 --- [http-nio-8080-exec-1] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:38.182+08:00 DEBUG 39464 --- [http-nio-8080-exec-1] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:38.182+08:00 DEBUG 39464 --- [http-nio-8080-exec-1] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:38.183+08:00 DEBUG 39464 --- [http-nio-8080-exec-1] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:38.184+08:00 DEBUG 39464 --- [http-nio-8080-exec-1] org.hibernate.SQL                        : 
+    select
+        count(m1_0.`id`) 
+    from
+        `messages` m1_0 
+    where
+        m1_0.`receiver_id`=? 
+        and m1_0.`read`=0
+2026-03-18T03:29:38.187+08:00 DEBUG 39464 --- [http-nio-8080-exec-1] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:38.189+08:00 DEBUG 39464 --- [http-nio-8080-exec-1] org.hibernate.SQL                        : 
+    select
+        count(m1_0.`id`) 
+    from
+        `messages` m1_0 
+    where
+        m1_0.`receiver_id`=? 
+        and m1_0.`read`=0
+2026-03-18T03:29:38.278+08:00 DEBUG 39464 --- [http-nio-8080-exec-7] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:38.279+08:00 DEBUG 39464 --- [http-nio-8080-exec-7] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:38.279+08:00 DEBUG 39464 --- [http-nio-8080-exec-7] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:38.285+08:00 DEBUG 39464 --- [http-nio-8080-exec-7] org.hibernate.SQL                        : 
+    select
+        u1_0.`id`,
+        u1_0.`age`,
+        u1_0.`bio`,
+        u1_0.`current_table_id`,
+        u1_0.`gender`,
+        u1_0.`join_count`,
+        u1_0.`marketing_group_id`,
+        u1_0.`max_tables`,
+        u1_0.`nickname`,
+        u1_0.`owner_id`,
+        u1_0.`password`,
+        u1_0.`phone`,
+        u1_0.`photo_path`,
+        u1_0.`role`,
+        u1_0.`switch_count`,
+        u1_0.`verified`,
+        u1_0.`verified_by_marketer_id`,
+        u1_0.`virtual`,
+        u1_0.`visible`,
+        u1_0.`wechat_id`,
+        u1_0.`wechat_qr_code` 
+    from
+        `users` u1_0 
+    where
+        u1_0.`phone`=?
+2026-03-18T03:29:38.286+08:00 DEBUG 39464 --- [http-nio-8080-exec-7] org.hibernate.SQL                        : 
+    select
+        hpi1_0.`user_id`,
+        hpi1_0.`player_id` 
+    from
+        `user_historical_players` hpi1_0 
+    where
+        hpi1_0.`user_id`=?
+2026-03-18T03:29:38.286+08:00 DEBUG 39464 --- [http-nio-8080-exec-7] org.hibernate.SQL                        : 
+    select
+        a1_0.`user_id`,
+        a1_0.`photo_url` 
+    from
+        `user_album` a1_0 
+    where
+        a1_0.`user_id`=?
+2026-03-18T03:29:38.288+08:00 DEBUG 39464 --- [http-nio-8080-exec-7] org.hibernate.SQL                        : 
+    select
+        count(m1_0.`id`) 
+    from
+        `messages` m1_0 
+    where
+        m1_0.`receiver_id`=? 
+        and m1_0.`read`=0
+2026-03-18T03:30:53.928+08:00  INFO 39464 --- [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-2] o.s.a.r.l.SimpleMessageListenerContainer : Waiting for workers to finish.
+2026-03-18T03:30:54.098+08:00  INFO 39464 --- [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-2] o.s.a.r.l.SimpleMessageListenerContainer : Successfully waited for workers to finish.
+2026-03-18T03:30:54.223+08:00  INFO 39464 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-03-18T03:30:54.224+08:00  INFO 39464 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-03-18T03:30:54.229+08:00  INFO 39464 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

@@ -1,0 +1,32 @@
+<wxs src="../../utils/util.wxs" module="util" />
+<view class="container">
+  <view class="header">
+    <text class="title">查找营销人员</text>
+    <text class="subtitle">联系心仪营销，获取入场码</text>
+  </view>
+
+  <scroll-view scroll-y class="list-container" wx:if="{{marketers.length > 0}}">
+    <view wx:for="{{marketers}}" wx:key="id" class="marketer-card card" bindtap="goToProfile" data-id="{{item.id}}">
+      <image class="avatar" src="{{util.getImageUrl(item.photoPath, baseUrl) || 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + item.nickname}}"></image>
+      <view class="info">
+        <view class="name-row">
+          <text class="nickname">{{item.nickname}}</text>
+          <text class="group-tag">{{groupNames[item.marketingGroupId]}}</text>
+        </view>
+        <text class="bio">“{{item.bio || '热情服务，诚意邀约'}}”</text>
+        <view class="tables-brief" wx:if="{{marketerTables[item.id] && marketerTables[item.id].length > 0}}">
+          <text class="table-tag" wx:for="{{marketerTables[item.id]}}" wx:for-item="table" wx:key="id">{{table.id}}</text>
+        </view>
+      </view>
+      <view class="action">
+        <text class="btn-text">联系TA</text>
+        <text class="arrow">→</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="empty-state" wx:elif="{{!loading}}">
+    <text class="empty-icon">🔍</text>
+    <text class="empty-text">当前暂无可查找的营销人员</text>
+  </view>
+</view>

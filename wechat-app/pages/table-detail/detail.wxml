@@ -1,0 +1,78 @@
+<wxs src="../../utils/util.wxs" module="util" />
+<view class="container" wx:if="{{table}}">
+  <view class="table-header">
+    <view class="title-row">
+      <text class="table-name">{{table.id}} {{table.name}}</text>
+      <text class="capacity">{{occupants.length}}/{{table.capacity}}</text>
+    </view>
+    <text class="owner" bindtap="goToProfile" data-id="{{table.ownerId}}">营销: <text class="owner-link">👤 {{table.ownerNickname}}</text></text>
+  </view>
+
+  <view class="member-list">
+    <view class="section-header">
+      <text class="section-title">在座成员 ({{occupants.length}}/{{table.capacity}})</text>
+      <button class="add-player-btn" bindtap="showAddPlayerModal" wx:if="{{canManage}}">+ 添加</button>
+    </view>
+    <view class="member-item" wx:for="{{occupants}}" wx:key="id" bindtap="goToProfile" data-id="{{item.id}}">
+      <image class="member-avatar" src="{{util.getImageUrl(item.photoPath, baseUrl) || 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + item.nickname}}"></image>
+      <view class="member-info">
+        <text class="member-nickname">{{item.nickname}}</text>
+        <view class="member-tags">
+          <text class="tag role-tag {{item.role === 'MARKETER' ? 'marketer' : ''}}">{{item.role === 'MARKETER' ? '营销' : '玩家'}}</text>
+          <text class="tag gender-tag">{{item.gender === 'MALE' ? '♂️' : '♀️'}}</text>
+        </view>
+      </view>
+      <view class="member-actions">
+        <block wx:if="{{canManage && item.id !== currentUser.id && item.role !== 'ADMIN'}}">
+          <button class="action-btn move" catchtap="showMoveModal" data-user="{{item}}">移动</button>
+          <button class="action-btn kick" catchtap="handleKick" data-id="{{item.id}}">踢出</button>
+        </block>
+        <text class="profile-arrow">资料 ></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 移动玩家弹窗 -->
+  <view class="modal" wx:if="{{showMoveModal}}">
+    <view class="modal-content card">
+      <text class="modal-title">将 {{movingUser.nickname}} 移动到</text>
+      <scroll-view scroll-y class="table-selector">
+        <view class="selector-item {{selectedTableId === item.id ? 'active' : ''}}" 
+              wx:for="{{allTables}}" wx:key="id" 
+              bindtap="selectTable" data-id="{{item.id}}">
+          <text class="selector-name">{{item.id}} {{item.name}}</text>
+          <text class="selector-count">{{item.capacity}}人</text>
+        </view>
+      </scroll-view>
+      <view class="modal-btns">
+        <button class="modal-btn cancel" bindtap="hideMoveModal">取消</button>
+        <button class="modal-btn confirm" bindtap="handleMove">确定移动</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加玩家弹窗 -->
+  <view class="modal" wx:if="{{showAddPlayerModal}}">
+    <view class="modal-content card">
+      <text class="modal-title">添加玩家到 {{table.id}}号桌</text>
+      <view class="form-item">
+        <text class="form-label">玩家手机号</text>
+        <input class="modal-input" placeholder="输入11位手机号" type="number" maxlength="11" bindinput="inputPlayerPhone" value="{{playerPhone}}" />
+      </view>
+      <view class="tip-box">
+        <text class="tip-text">提示：系统将自动尝试核销并加入。若玩家未核销，将默认按当前营销核销。</text>
+      </view>
+      <view class="modal-btns">
+        <button class="modal-btn cancel" bindtap="hideAddPlayerModal">取消</button>
+        <button class="modal-btn confirm" bindtap="handleAddPlayer">确认添加</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-bar">
+    <button class="join-btn {{isInTable ? 'leave' : ''}}" bindtap="toggleJoin">
+      {{isInTable ? '离开台位' : '加入此台'}}
+    </button>
+    <button class="share-btn" open-type="share" wx:if="{{canShare}}">转发邀请</button>
+  </view>
+</view>

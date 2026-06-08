@@ -1,0 +1,29 @@
+<view class="container">
+  <view class="header">
+    <text class="title">系统全局设置</text>
+  </view>
+
+  <view class="form card">
+    <view class="form-section">
+      <text class="section-title">场次信息</text>
+      <view class="form-item">
+        <text class="form-label">活动名称</text>
+        <input class="form-input" value="{{settings.venueName}}" bindinput="inputSetting" data-key="venueName" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">开场欢迎语</text>
+        <textarea class="form-textarea" value="{{settings.welcomeMessage}}" bindinput="inputSetting" data-key="welcomeMessage" />
+      </view>
+    </view>
+
+    <view class="form-section">
+      <text class="section-title">营销规则</text>
+      <view class="form-item">
+        <text class="form-label">每位营销最大创建台位数</text>
+        <input class="form-input" type="number" value="{{settings.maxTablesPerMarketer}}" bindinput="inputSetting" data-key="maxTablesPerMarketer" />
+      </view>
+    </view>
+
+    <button class="save-btn" bindtap="handleSave">保存设置</button>
+  </view>
+</view>

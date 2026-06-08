@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="header">
+    <text class="title">入场码核销</text>
+    <text class="subtitle">输入玩家提供的8位验证码进行核销</text>
+  </view>
+
+  <view class="verify-card card">
+    <view class="input-item">
+      <text class="label">玩家手机号</text>
+      <input class="code-input" placeholder="输入玩家手机号" type="number" maxlength="11" bindinput="inputPhone" value="{{phone}}" />
+    </view>
+    <view class="input-item">
+      <text class="label">入场验证码</text>
+      <input class="code-input" placeholder="输入4位验证码" maxlength="4" bindinput="inputCode" value="{{code}}" />
+    </view>
+    <button class="verify-btn btn-primary" bindtap="handleVerify" disabled="{{!phone || code.length < 4}}">立即核销</button>
+  </view>
+
+  <view class="tip-section">
+    <text class="tip-title">核销说明</text>
+    <text class="tip-content">1. 核销后，该玩家将标记为“已到场”。</text>
+    <text class="tip-content">2. 只有同营销组内的验证码才能核销成功。</text>
+    <text class="tip-content">3. 验证码有效期为5分钟。</text>
+  </view>
+</view>

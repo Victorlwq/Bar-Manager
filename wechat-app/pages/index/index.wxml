@@ -1,0 +1,167 @@
+<wxs src="../../utils/util.wxs" module="util" />
+<view class="container">
+  <!-- 顶部通栏状态 -->
+  <view class="welcome-banner card">
+    <view class="user-brief" bindtap="goToProfile">
+      <image class="avatar-sm" src="{{util.getImageUrl(user.photoPath, baseUrl) || 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + user.nickname}}"></image>
+      <view class="text-group">
+        <text class="greeting">晚上好, {{user.nickname}}! 👋</text>
+        <text class="role-tag-sm {{user.role}}">{{roleLabel}}</text>
+      </view>
+    </view>
+    <view class="venue-info" wx:if="{{settings.venueName}}">
+      <text class="venue-name">📍 {{settings.venueName}}</text>
+    </view>
+  </view>
+
+  <!-- 角色特有功能区 -->
+
+  <!-- 1. 管理员视角 -->
+  <block wx:if="{{user.role === 'ADMIN'}}">
+    <view class="section-title">🛡️ 管理工作台</view>
+    <view class="stat-row">
+      <view class="stat-box card">
+        <text class="stat-num">{{stats.userCount || 0}}</text>
+        <text class="stat-desc">总用户</text>
+      </view>
+      <view class="stat-box card">
+        <text class="stat-num">{{stats.groupCount || 0}}</text>
+        <text class="stat-desc">营销组</text>
+      </view>
+      <view class="stat-box card">
+        <text class="stat-num">{{stats.tableCount || 0}}</text>
+        <text class="stat-desc">台位数</text>
+      </view>
+    </view>
+    
+    <view class="grid-menu">
+      <navigator url="/pages/admin-groups/groups" class="grid-item card">
+        <text class="grid-icon">🏢</text>
+        <text class="grid-label">营销组管理</text>
+      </navigator>
+      <navigator url="/pages/admin-users/users" class="grid-item card">
+        <text class="grid-icon">👥</text>
+        <text class="grid-label">用户权限</text>
+      </navigator>
+      <navigator url="/pages/tables/manage" class="grid-item card">
+        <text class="grid-icon">📊</text>
+        <text class="grid-label">全场台位</text>
+      </navigator>
+      <navigator url="/pages/admin-settings/settings" class="grid-item card">
+        <text class="grid-icon">⚙️</text>
+        <text class="grid-label">系统设置</text>
+      </navigator>
+      <navigator url="/pages/admin-logs/logs" class="grid-item card">
+        <text class="grid-icon">📜</text>
+        <text class="grid-label">运行日志</text>
+      </navigator>
+      <navigator url="/pages/messages/messages" class="grid-item card">
+        <text class="grid-icon">🔔</text>
+        <text class="grid-label">消息中心</text>
+      </navigator>
+    </view>
+  </block>
+
+  <!-- 2. 营销视角 -->
+  <block wx:if="{{user.role === 'MARKETER'}}">
+    <view class="group-hero card" wx:if="{{group}}">
+      <view class="hero-header">
+        <text class="hero-title">所属营销组</text>
+        <text class="hero-name">{{group.name}}</text>
+      </view>
+      <view class="hero-body">
+        <text class="hero-code-label">专属邀请码</text>
+        <text class="hero-code" selectable>{{group.code}}</text>
+        <text class="hero-tip">长按可复制，分享给新玩家注册</text>
+      </view>
+    </view>
+
+    <view class="action-card card">
+      <view class="card-header">
+        <text class="card-title">今日入场码</text>
+        <button class="gen-mini-btn" bindtap="generateCode">立即生成</button>
+      </view>
+      <view class="code-display-box" wx:if="{{todayCode}}">
+        <text class="display-code">{{todayCode}}</text>
+        <text class="display-tip">有效时间: 5分钟</text>
+      </view>
+      <text class="no-code" wx:else>尚未生成今日核销码</text>
+    </view>
+
+    <view class="section-title">💼 营销工具箱</view>
+    <view class="grid-menu">
+      <navigator url="/pages/marketing-players/players" class="grid-item card">
+        <text class="grid-icon">🙋</text>
+        <text class="grid-label">今日玩家</text>
+      </navigator>
+      <navigator url="/pages/marketing-verify/verify" class="grid-item card">
+        <text class="grid-icon">✅</text>
+        <text class="grid-label">入场核销</text>
+      </navigator>
+      <navigator url="/pages/marketing-virtual/virtual" class="grid-item card">
+        <text class="grid-icon">🤖</text>
+        <text class="grid-label">虚拟客户</text>
+      </navigator>
+      <navigator url="/pages/tables/manage" class="grid-item card">
+        <text class="grid-icon">🍽️</text>
+        <text class="grid-label">我的台位</text>
+      </navigator>
+      <navigator url="/pages/marketing-performance/performance" class="grid-item card">
+        <text class="grid-icon">📈</text>
+        <text class="grid-label">业绩统计</text>
+      </navigator>
+      <navigator url="/pages/messages/messages" class="grid-item card">
+        <text class="grid-icon">🔔</text>
+        <text class="grid-label">通知消息</text>
+      </navigator>
+    </view>
+  </block>
+
+  <!-- 3. 玩家视角 -->
+  <block wx:if="{{user.role === 'CUSTOMER'}}">
+    <!-- 未验证提示 -->
+    <view class="verify-box card" wx:if="{{!user.verified}}">
+      <view class="verify-header">
+        <text class="verify-title">今日入场验证</text>
+        <text class="verify-icon">🔒</text>
+      </view>
+      <text class="verify-desc">请输入营销提供的4位验证码完成入场</text>
+      <view class="verify-input-row">
+        <input class="verify-input-field" placeholder="0000" maxlength="4" type="number" bindinput="inputCode" />
+        <button class="verify-confirm-btn" bindtap="handleVerify">验证</button>
+      </view>
+    </view>
+
+    <!-- 已验证状态 -->
+    <view class="status-hero card" wx:else>
+      <view class="status-main">
+        <icon type="success" size="40" color="#ec4899" />
+        <view class="status-text-group">
+          <text class="status-title">入场状态: 已验证</text>
+          <text class="status-subtitle" wx:if="{{user.currentTableId}}">当前位于: {{user.currentTableId}}号桌</text>
+          <text class="status-subtitle" wx:else>尚未加入任何台位</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-title">🚀 快捷功能</view>
+    <view class="grid-menu">
+      <navigator url="/pages/tables/list" open-type="switchTab" class="grid-item card">
+        <text class="grid-icon">🍹</text>
+        <text class="grid-label">寻找台位</text>
+      </navigator>
+      <navigator url="/pages/marketing-list/list" class="grid-item card">
+        <text class="grid-icon">👨‍💼</text>
+        <text class="grid-label">找营销</text>
+      </navigator>
+      <navigator url="/pages/messages/messages" class="grid-item card">
+        <text class="grid-icon">🔔</text>
+        <text class="grid-label">消息中心</text>
+      </navigator>
+      <navigator url="/pages/profile/profile" open-type="switchTab" class="grid-item card">
+        <text class="grid-icon">👤</text>
+        <text class="grid-label">个人中心</text>
+      </navigator>
+    </view>
+  </block>
+</view>

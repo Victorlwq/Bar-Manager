@@ -1,0 +1,247 @@
+
+    目录: G:\DrinkOrNot\DrinkOrNot\src\main\resources\templates\admin
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        26/02/2026   8:11 PM          15495 user_edit.html
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>绠＄悊鍛樼紪杈戠敤鎴?- 鍠濅簡涔?/title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; }
+    </style>
+</head>
+<body class="min-h-screen p-4 pb-20">
+    <div class="max-w-lg mx-auto">
+        <div class="flex items-center gap-2 mb-6">
+            <a th:href="@{/admin/users}" class="text-slate-400">鈫?/a>
+            <h1 class="text-2xl font-bold text-pink-500">缂栬緫鐢ㄦ埛淇℃伅</h1>
+        </div>
+        <div th:if="${success}" class="bg-green-500/10 border border-green-500 text-green-500 p-3 rounded-lg mb-6 text-sm">
+            鏇存柊鎴愬姛
+        </div>
+        <form th:action="@{/admin/users/update}" method="post" enctype="multipart/form-data" class="space-y-6">
+            <input type="hidden" name="id" th:value="${targetUser.id}">
+
+            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-4">
+                <h2 class="text-sm font-bold text-slate-500 uppercase">鍩烘湰璐 ﹀彿淇℃伅</h2>
+
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">鎵嬫満鍙?( 鐧诲綍璐﹀彿)</label>
+                    <input type="text" name="phone" th:value="${targetUser.phone}" required class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-white">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">閲嶇疆瀵嗙 爜 (鐣欑┖琛ㄧず涓嶄慨鏀?</label>
+                    <input type="password" name="newPassword" placeholder="杈撳 叆鏂板瘑鐮? class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-white">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">鐢ㄦ埛 瑙掕壊</label>
+                        <select name="role" class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-white">
+                            <option value="CUSTOMER" th:selected="${targetUser.role.name() == 'CUSTOMER'}">鏅€氬鎴?/option>
+                            <option value="MARKETER" th:selected="${targetUser.role.name() == 'MARKETER'}">钀ラ攢浜哄憳</option>
+                            <option value="ADMIN" th:selected="${targetUser.role.name() == 'ADMIN'}">绠＄悊鍛?/option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">钀ラ攢 姣忔棩鏈€澶у彴浣?/label>
+                        <input type="number" name="maxTables" th:value="${targetUser.maxTables}" class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-white">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">鎵€灞炶惀閿€缁?/label>
+                    <select name="marketingGroupId" class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-white">
+                        <option value="">-- 鏈粦瀹?鏃?--</option>
+                        <option th:each="group : ${groups}"
+                                th:value="${group.id}"
+                                th:text="${group.name + ' (' + group.code + ')'}"
+                                th:selected="${group.id == targetUser.marketingGroupId}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-4">
+                <h2 class="text-sm font-bold text-slate-500 uppercase">涓汉璧勬枡</h2>
+
+                <div class="flex items-center gap-4">
+                    <div class="relative group">
+                        <img id="avatarPreview" th:src="${targetUser.photoPath != null ? targetUser.photoPath : 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + targetUser.nickname}"
+                             class="w-16 h-16 rounded-xl object-cover border border-slate-700">
+                        <label for="avatarInput" class="absolute inset-0 flex items-center justify-center bg-black/50 rounded-xl opacity-0 group-hover:opacity-100 cursor-pointer transition-opacity">
+                            <span class="text-[10px]">鎹?/span>
+                        </label>
+                        <input type="file" id="avatarInput" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" accept="image/*">
+                        <!-- Progress Bar -->
+                        <div id="avatarProgress" class="absolute -bottom-1 left-0 right-0 h-0.5 bg-slate-800 rounded-full overflow-hidden hidden">
+                            <div class="h-full bg-pink-500 transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <label class="block text-xs text-slate-400 mb-1">淇敼澶村儚</label>
+                        <input type="hidden" name="photoPath" id="photoPath" th:value="${targetUser.photoPath}">
+                        <p class="text-[10px] text-slate-500">鐐瑰嚮澶村儚妗嗕篃鍙揩閫熶笂浼?/p>
+                    </div>
+                </div>
+                <div class="pt-4 border-t border-slate-800">
+                    <h2 class="text-xs font-bold text-slate-500 uppercase mb-3">寰俊浜岀淮鐮?/h2>
+                    <div class="flex items-center gap-4">
+                        <div class="relative shrink-0">
+                            <img id="qrPreview" th:src="${targetUser.wechatQrCode != null ? targetUser.wechatQrCode : ''}"
+                                 th:style="${targetUser.wechatQrCode == null ? 'display:none' : ''}"
+                                 class="w-16 h-16 rounded-xl object-cover border border-slate-700">
+                            <div id="qrPlaceholder" th:style="${targetUser.wechatQrCode != null ? 'display:none' : ''}"
+                                 class="w-16 h-16 rounded-xl border-2 border-dashed border-slate-700 flex items-center justify-center text-[10px] text-slate-600">鏃?/div>
+                            <!-- Progress Bar -->
+                            <div id="qrProgress" class="absolute -bottom-1 left-0 right-0 h-0.5 bg-slate-800 rounded-full overflow-hidden hidden">
+                                <div class="h-full bg-pink-500 transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <label for="qrInput" class="block w-full py-1.5 bg-slate-800 rounded-lg text-center text-[10px] font-bold border border-slate-700 cursor-pointer hover:bg-slate-700">
+                                閫夋嫨鍥剧墖
+                            </label>
+                            <input type="file" id="qrInput" class="hidden" accept="image/*">
+                            <input type="hidden" name="wechatQrCode" id="wechatQrCode" th:value="${targetUser.wechatQrCode}">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">鏄电О</label>
+                    <input type="text" name="nickname" th:value="${targetUser.nickname}" required class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-white">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">骞撮緞</label>
+                        <input type="number" name="age" th:value="${targetUser.age}" required class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">寰俊鍙?/label>
+                        <input type="text" name="wechatId" th:value="${targetUser.wechatId}" class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">鎬у埆</label>
+                        <select name="gender" class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-white">
+                            <option value="MALE" th:selected="${targetUser.gender == 'MALE'}">鐢?鈾傦笍</option>
+                            <option value="FEMALE" th:selected="${targetUser.gender == 'FEMALE'}">濂?鈾€锔?/option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">涓汉绠€浠?/label>
+                    <textarea name="bio" th:text="${targetUser.bio}" rows="2" class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-white"></textarea>
+                </div>
+            </div>
+    <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
+        <h2 class="text-sm font-bold text-slate-500 uppercase mb-4">涓汉鐩稿唽 (鏈€澶?寮?</h2>
+        <div id="albumContainer" class="grid grid-cols-3 gap-2 mb-4">
+            <div th:each="photo : ${targetUser.album}" class="aspect-[3/4] rounded-lg overflow-hidden border border-slate-700 relative group">
+                <img th:src="${photo}" class="w-full h-full object-cover">
+                <input type="hidden" name="album" th:value="${photo}">
+            </div>
+            <label id="albumUploadLabel" th:style="${targetUser.album.size() >= 3 ? 'display: none' : ''}" class="aspect-[3/4] rounded-lg border-2 border-dashed border-slate-700 flex flex-col items-center justify-center relative cursor-pointer hover:border-pink-500 transition-colors">
+                <input type="file" id="albumInput" multiple accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                <span class="text-2xl text-slate-600">+</span>
+                <!-- Progress Bar -->
+                <div id="albumProgress" class="absolute inset-x-2 bottom-2 h-0.5 bg-slate-800 rounded-full overflow-hidden hidden">
+                    <div class="h-full bg-pink-500 transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </label>
+        </div>
+        <button type="submit" th:formaction="@{/admin/users/album/clear}" class="text-xs text-red-500">娓呯┖璇ョ敤鎴风浉鍐?/button>
+    </div>
+            <div class="flex gap-4">
+                <button type="submit" class="flex-1 py-3 bg-pink-600 hover:bg-pink-700 rounded-xl font-bold transition duration-200">淇濆瓨淇敼</button>
+            </div>
+        </form>
+    </div>
+    <script>
+        function uploadFile(file, progressId, callback) {
+            const progressBar = document.getElementById(progressId);
+            const progressFill = progressBar.querySelector('div');
+
+            progressBar.classList.remove('hidden');
+            progressFill.style.width = '0%';
+            const formData = new FormData();
+            formData.append('file', file);
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', '/api/upload', true);
+            xhr.upload.onprogress = function(e) {
+                if (e.lengthComputable) {
+                    const percentComplete = (e.loaded / e.total) * 100;
+                    progressFill.style.width = percentComplete + '%';
+                }
+            };
+            xhr.onload = function() {
+                progressBar.classList.add('hidden');
+                if (xhr.status === 200) {
+                    try {
+                        const response = JSON.parse(xhr.responseText);
+                        callback(response.url);
+                    } catch (e) {
+                        console.error('JSON parse error:', e);
+                        alert('涓婁紶杩斿洖鏁版嵁鏍煎紡閿欒');
+                    }
+                } else {
+                    console.error('Upload failed with status:', xhr.status);
+                    alert('涓婁紶澶辫触锛岀姸鎬佺爜: ' + xhr.status);
+                }
+            };
+            xhr.onerror = function() {
+                progressBar.classList.add('hidden');
+                alert('缃戠粶閿欒锛屼笂浼犲け璐?);
+            };
+            xhr.send(formData);
+        }
+        document.getElementById('avatarInput').addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                uploadFile(e.target.files[0], 'avatarProgress', function(url) {
+                    document.getElementById('avatarPreview').src = url;
+                    document.getElementById('photoPath').value = url;
+                });
+            }
+        });
+        document.getElementById('qrInput').addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                uploadFile(e.target.files[0], 'qrProgress', function(url) {
+                    document.getElementById('qrPreview').src = url;
+                    document.getElementById('qrPreview').style.display = 'block';
+                    document.getElementById('qrPlaceholder').style.display = 'none';
+                    document.getElementById('wechatQrCode').value = url;
+                });
+            }
+        });
+        document.getElementById('albumInput').addEventListener('change', async function(e) {
+            const files = Array.from(e.target.files);
+            const currentCount = document.querySelectorAll('#albumContainer > div:not(#albumUploadLabel)').length;
+            const remaining = 3 - currentCount;
+
+            const toUpload = files.slice(0, remaining);
+
+            for (const file of toUpload) {
+                await new Promise((resolve) => {
+                    uploadFile(file, 'albumProgress', function(url) {
+                        const container = document.getElementById('albumContainer');
+                        const label = document.getElementById('albumUploadLabel');
+
+                        const div = document.createElement('div');
+                        div.className = 'aspect-[3/4] rounded-lg overflow-hidden border border-slate-700 relative group';
+                        div.innerHTML = `
+                            <img src="${url}" class="w-full h-full object-cover">
+                            <input type="hidden" name="album" value="${url}">
+                        `;
+                        container.insertBefore(div, label);
+
+                        if (document.querySelectorAll('#albumContainer > div:not(#albumUploadLabel)').length >= 3) {
+                            label.style.display = 'none';
+                        }
+                        resolve();
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

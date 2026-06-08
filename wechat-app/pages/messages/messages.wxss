@@ -1,0 +1,12 @@
+.container { padding: 30rpx; background: #0f172a; min-height: 100vh; }
+.header { margin-bottom: 40rpx; }
+.title { font-size: 36rpx; font-weight: bold; color: #ec4899; }
+
+.message-item { margin-bottom: 20rpx; padding: 25rpx; position: relative; }
+.message-item.unread::after { content: ''; position: absolute; top: 20rpx; right: 20rpx; width: 15rpx; height: 15rpx; background: #ec4899; border-radius: 50%; }
+.message-header { display: flex; justify-content: space-between; margin-bottom: 15rpx; align-items: center; }
+.message-sender { color: #ec4899; font-size: 26rpx; font-weight: bold; }
+.message-time { color: #475569; font-size: 22rpx; }
+.message-content { color: #cbd5e1; font-size: 28rpx; line-height: 1.6; }
+
+.empty-state { text-align: center; color: #475569; padding: 100rpx 0; font-size: 28rpx; }

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>编辑资料 - 喝了么</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; }
+    </style>
+</head>
+<body class="min-h-screen p-4 pb-20">
+    <div class="max-w-lg mx-auto">
+        <div class="flex items-center gap-2 mb-6">
+            <a th:href="@{'/profile/' + ${user.id}}" class="text-slate-400">←</a>
+            <h1 class="text-2xl font-bold text-pink-500">完善个人资料</h1>
+        </div>
+
+        <div th:if="${param.error}" id="errorMsg" class="bg-red-500/10 border border-red-500 text-red-500 p-3 rounded-lg mb-6 text-sm">
+            <span th:if="${param.error[0] == 'uploadFailed'}">图片上传失败，请检查文件大小或重试</span>
+            <span th:if="${param.error[0] == 'incompleteProfile'}">🚨 资料不完整！请设置昵称并上传至少一张照片。</span>
+            <span th:if="${param.error[0] == 'phoneExists'}">⚠️ 该手机号已被其他账号占用</span>
+            <span th:if="${param.error[0] == 'needGroup'}">🚨 您的账户尚未绑定营销组！请输入营销提供的8位代码以解锁功能。</span>
+            <span th:if="${param.error[0] == 'invalidGroupCode'}">⚠️ 营销组代码无效，请重新输入或联系营销确认。</span>
+            <span th:if="${param.error[0] != 'uploadFailed' && param.error[0] != 'incompleteProfile' && param.error[0] != 'phoneExists' && param.error[0] != 'needGroup' && param.error[0] != 'invalidGroupCode'}">操作失败</span>
+        </div>
+
+        <form th:action="@{/profile/update}" method="post" enctype="multipart/form-data" class="space-y-6">
+            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-4">
+                <!-- Avatar Upload -->
+                <div class="flex flex-col items-center">
+                    <div class="relative group">
+                        <img id="avatarPreview" th:src="${user.photoPath != null ? user.photoPath : 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + user.nickname}" 
+                             class="w-24 h-24 rounded-2xl object-cover border-2 border-slate-700">
+                        <label for="avatarInput" class="absolute inset-0 flex items-center justify-center bg-black/50 rounded-2xl opacity-0 group-hover:opacity-100 cursor-pointer transition-opacity">
+                            <span class="text-xs">更换头像</span>
+                        </label>
+                        <input type="file" id="avatarInput" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" accept="image/*">
+                        <!-- Progress Bar -->
+                        <div id="avatarProgress" class="absolute -bottom-2 left-0 right-0 h-1 bg-slate-800 rounded-full overflow-hidden hidden">
+                            <div class="h-full bg-pink-500 transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <input type="hidden" name="photoPath" id="photoPath" th:value="${user.photoPath}">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-1">昵称</label>
+                    <input type="text" name="nickname" th:value="${user.nickname}" required class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:border-pink-500 text-white">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-1">年龄</label>
+                    <input type="number" name="age" th:value="${user.age}" required class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:border-pink-500 text-white">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-1">微信号</label>
+                    <input type="text" name="wechatId" th:value="${user.wechatId}" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:border-pink-500 text-white" placeholder="你的微信号">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-1">性别</label>
+                    <div class="flex gap-4 p-1">
+                        <label class="flex-1 flex items-center justify-center gap-2 py-3 bg-slate-800 border border-slate-700 rounded-lg cursor-pointer has-[:checked]:border-pink-500 has-[:checked]:bg-pink-500/10 transition-all">
+                            <input type="radio" name="gender" value="MALE" th:checked="${user.gender == 'MALE' || user.gender == null}" required class="accent-pink-500">
+                            <span class="text-sm">帅哥 ♂️</span>
+                        </label>
+                        <label class="flex-1 flex items-center justify-center gap-2 py-3 bg-slate-800 border border-slate-700 rounded-lg cursor-pointer has-[:checked]:border-pink-500 has-[:checked]:bg-pink-500/10 transition-all">
+                            <input type="radio" name="gender" value="FEMALE" th:checked="${user.gender == 'FEMALE'}" required class="accent-pink-500">
+                            <span class="text-sm">美女 ♀️</span>
+                        </label>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-1">个人简介</label>
+                    <textarea name="bio" th:text="${user.bio}" rows="3" placeholder="介绍一下你自己..." class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:border-pink-500 text-white"></textarea>
+                </div>
+            </div>
+
+            <!-- Album Upload -->
+            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-slate-300">展示相册 (最多3张)</h3>
+                    <button type="submit" th:formaction="@{/profile/album/clear}" class="text-xs text-red-500">清空相册</button>
+                </div>
+                
+                <div id="albumContainer" class="grid grid-cols-3 gap-2 mb-4">
+                    <div th:each="photo, iter : ${user.album}" class="aspect-[3/4] rounded-lg overflow-hidden border border-slate-700 relative">
+                        <img th:src="${photo}" class="w-full h-full object-cover">
+                        <input type="hidden" name="album" th:value="${photo}">
+                    </div>
+                    <label id="albumUploadLabel" th:style="${user.album.size() >= 3 ? 'display: none' : ''}" class="aspect-[3/4] rounded-lg border-2 border-dashed border-slate-700 flex flex-col items-center justify-center cursor-pointer hover:border-pink-500 transition-colors relative">
+                        <span class="text-2xl text-slate-500">+</span>
+                        <span class="text-[10px] text-slate-600">上传图片</span>
+                        <input type="file" id="albumInput" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" accept="image/*" multiple>
+                        <!-- Progress Bar -->
+                        <div id="albumProgress" class="absolute inset-x-2 bottom-2 h-1 bg-slate-800 rounded-full overflow-hidden hidden">
+                            <div class="h-full bg-pink-500 transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </label>
+                </div>
+                <p class="text-[10px] text-slate-500">建议上传 3:4 比例的高清照片，支持多选（如未达到3张上限）。</p>
+            </div>
+
+            <!-- WeChat QR Code Upload for Everyone -->
+            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
+                <h3 class="font-bold text-slate-300 mb-4">微信二维码</h3>
+                <div class="flex items-center gap-6">
+                    <div class="shrink-0 relative">
+                        <img id="qrPreview" th:src="${user.wechatQrCode != null ? user.wechatQrCode : ''}" 
+                             th:style="${user.wechatQrCode == null ? 'display:none' : ''}"
+                             class="w-24 h-24 rounded-lg border border-slate-700 object-cover">
+                        <div id="qrPlaceholder" th:style="${user.wechatQrCode != null ? 'display:none' : ''}" 
+                             class="w-24 h-24 rounded-lg border-2 border-dashed border-slate-700 flex items-center justify-center text-slate-600 text-[10px]">未上传</div>
+                        <!-- Progress Bar -->
+                        <div id="qrProgress" class="absolute -bottom-2 left-0 right-0 h-1 bg-slate-800 rounded-full overflow-hidden hidden">
+                            <div class="h-full bg-pink-500 transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <label for="qrInput" class="block w-full py-2 bg-slate-800 rounded-lg text-center text-xs font-bold border border-slate-700 cursor-pointer hover:bg-slate-700">
+                            选择二维码图片
+                        </label>
+                        <input type="file" id="qrInput" class="hidden" accept="image/*">
+                        <p class="text-[10px] text-slate-500 mt-2">上传后，玩家可以在您的主页直接扫码联系您。</p>
+                        <input type="hidden" name="wechatQrCode" id="wechatQrCode" th:value="${user.wechatQrCode}">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Marketing Group Binding -->
+            <div th:if="${user.role.name() == 'CUSTOMER'}" class="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-4">
+                <h3 class="font-bold text-slate-300">营销组绑定</h3>
+                <div th:if="${user.marketingGroupId != null}" class="flex items-center gap-2 text-green-500 text-sm">
+                    <span>✅ 已成功绑定营销组</span>
+                </div>
+                <div th:if="${user.marketingGroupId == null}" class="space-y-2">
+                    <label class="block text-xs font-medium text-slate-500 mb-1">输入8位营销组代码</label>
+                    <input type="text" name="groupCode" pattern="\d{8}" maxlength="8" placeholder="填入8位代码" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:border-pink-500 text-white text-sm">
+                    <p class="text-[10px] text-slate-500 italic">* 只有绑定营销组后，您才能浏览台位和联系营销。</p>
+                </div>
+            </div>
+
+            <!-- Account Management -->
+            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-4">
+                <h3 class="font-bold text-slate-300">账号管理</h3>
+                <div>
+                    <label class="block text-xs font-medium text-slate-500 mb-1">修改手机号 (修改后需重新登录)</label>
+                    <input type="text" name="phone" th:value="${user.phone}" required class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:border-pink-500 text-white text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-500 mb-1">重置密码 (留空则不修改)</label>
+                    <input type="password" name="newPassword" placeholder="输入新密码" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:border-pink-500 text-white text-sm">
+                </div>
+            </div>
+            
+            <button type="submit" class="w-full py-3 bg-pink-600 hover:bg-pink-700 rounded-lg font-bold text-lg transition duration-200 shadow-lg shadow-pink-600/20">保存更新</button>
+        </form>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="fixed bottom-0 left-0 right-0 bg-slate-900 border-t border-slate-800 p-2 flex justify-around items-center z-50">
+        <a th:href="@{/home}" class="flex flex-col items-center text-slate-500">
+            <span class="text-xl">🏠</span>
+            <span class="text-xs">首页</span>
+        </a>
+        <a th:href="@{/tables}" class="flex flex-col items-center text-slate-500">
+            <span class="text-xl">📊</span>
+            <span class="text-xs">台位</span>
+        </a>
+        <a th:href="@{/my-profile}" class="flex flex-col items-center text-pink-500">
+            <span class="text-xl">👤</span>
+            <span class="text-xs">我的</span>
+        </a>
+    </div>
+    <script>
+        function uploadFile(file, progressId, callback) {
+            const progressBar = document.getElementById(progressId);
+            const progressFill = progressBar.querySelector('div');
+            
+            progressBar.classList.remove('hidden');
+            progressFill.style.width = '0%';
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', '/api/upload', true);
+
+            xhr.upload.onprogress = function(e) {
+                if (e.lengthComputable) {
+                    const percentComplete = (e.loaded / e.total) * 100;
+                    progressFill.style.width = percentComplete + '%';
+                }
+            };
+
+            xhr.onload = function() {
+                progressBar.classList.add('hidden');
+                if (xhr.status === 200) {
+                    try {
+                        const response = JSON.parse(xhr.responseText);
+                        callback(response.url);
+                    } catch (e) {
+                        console.error('JSON parse error:', e);
+                        alert('上传返回数据格式错误');
+                    }
+                } else {
+                    console.error('Upload failed with status:', xhr.status);
+                    alert('上传失败，状态码: ' + xhr.status);
+                }
+            };
+
+            xhr.onerror = function() {
+                progressBar.classList.add('hidden');
+                alert('网络错误，上传失败');
+            };
+
+            xhr.send(formData);
+        }
+
+        document.getElementById('avatarInput').addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                uploadFile(e.target.files[0], 'avatarProgress', function(url) {
+                    document.getElementById('avatarPreview').src = url;
+                    document.getElementById('photoPath').value = url;
+                });
+            }
+        });
+
+        document.getElementById('qrInput').addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                uploadFile(e.target.files[0], 'qrProgress', function(url) {
+                    document.getElementById('qrPreview').src = url;
+                    document.getElementById('qrPreview').style.display = 'block';
+                    document.getElementById('qrPlaceholder').style.display = 'none';
+                    document.getElementById('wechatQrCode').value = url;
+                });
+            }
+        });
+
+        document.getElementById('albumInput').addEventListener('change', async function(e) {
+            const files = Array.from(e.target.files);
+            const currentCount = document.querySelectorAll('#albumContainer > div').length;
+            const remaining = 3 - currentCount;
+            
+            const toUpload = files.slice(0, remaining);
+            
+            for (const file of toUpload) {
+                await new Promise((resolve) => {
+                    uploadFile(file, 'albumProgress', function(url) {
+                        const container = document.getElementById('albumContainer');
+                        const label = document.getElementById('albumUploadLabel');
+                        
+                        const div = document.createElement('div');
+                        div.className = 'aspect-[3/4] rounded-lg overflow-hidden border border-slate-700 relative';
+                        div.innerHTML = `
+                            <img src="${url}" class="w-full h-full object-cover">
+                            <input type="hidden" name="album" value="${url}">
+                        `;
+                        container.insertBefore(div, label);
+                        
+                        if (document.querySelectorAll('#albumContainer > div').length >= 3) {
+                            label.style.display = 'none';
+                        }
+                        resolve();
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<view class="container">
+  <view class="header">
+    <text class="title">选择台位</text>
+  </view>
+  <scroll-view scroll-y class="table-list" wx:if="{{tables.length > 0}}">
+    <view wx:for="{{tables}}" wx:key="id" class="table-card" bindtap="goToDetail" data-id="{{item.id}}">
+      <view class="info">
+        <text class="table-name">{{item.id}} {{item.name}}</text>
+        <view class="tag-row">
+          <text class="group-name" wx:if="{{item.marketingGroupId}}">{{groupNames[item.marketingGroupId]}}</text>
+          <text class="owner-name" catchtap="goToProfile" data-id="{{item.ownerId}}" wx:if="{{item.ownerId}}">👤 {{item.ownerNickname}}</text>
+        </view>
+        <text class="count">容量: {{item.capacity}} | 当前: {{customerCounts[item.id]}}人</text>
+      </view>
+      <button class="join-btn">加入</button>
+    </view>
+  </scroll-view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:elif="{{!loading}}">
+    <view class="empty-content">
+      <text class="empty-icon">🧊</text>
+      <text class="empty-title">暂无可加入的台位</text>
+      
+      <block wx:if="{{currentUser && !currentUser.marketingGroupId && currentUser.role === 'CUSTOMER'}}">
+        <text class="empty-desc">您尚未绑定营销组，无法查看所属组台位</text>
+        <navigator url="/pages/profile-edit/edit" class="action-btn">立即去绑定</navigator>
+      </block>
+      <block wx:else>
+        <text class="empty-desc">当前营销组暂未开放任何台位，请联系营销</text>
+        <navigator url="/pages/marketing-list/list" class="action-btn">联系营销</navigator>
+      </block>
+    </view>
+  </view>
+</view>

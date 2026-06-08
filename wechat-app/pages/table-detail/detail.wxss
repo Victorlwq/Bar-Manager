@@ -1,0 +1,74 @@
+.container { padding: 30rpx; padding-bottom: calc(140rpx + env(safe-area-inset-bottom)); }
+.table-header { margin-bottom: 40rpx; background: #1e293b; padding: 40rpx; border-radius: 30rpx; }
+.title-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10rpx; }
+.table-name { font-size: 40rpx; font-weight: bold; }
+.capacity { font-size: 28rpx; color: #ec4899; }
+.owner { font-size: 24rpx; color: #94a3b8; }
+.owner-link { color: #f59e0b; text-decoration: underline; margin-left: 10rpx; }
+
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20rpx; }
+.section-title { font-size: 28rpx; color: #94a3b8; font-weight: bold; margin-bottom: 0; }
+.add-player-btn { font-size: 20rpx; padding: 5rpx 20rpx; background: rgba(236, 72, 153, 0.1); color: #ec4899; border: 1rpx solid #ec4899; margin: 0; border-radius: 30rpx; }
+
+.tip-box { background: rgba(245, 158, 11, 0.05); padding: 20rpx; border-radius: 12rpx; margin: 20rpx 0; }
+.tip-text { font-size: 20rpx; color: #f59e0b; }
+
+.form-item { margin-bottom: 30rpx; }
+.form-label { font-size: 24rpx; color: #94a3b8; margin-bottom: 10rpx; display: block; }
+.modal-input { background: #0f172a; border: 1rpx solid #334155; border-radius: 12rpx; padding: 20rpx; color: #fff; font-size: 28rpx; }
+.member-item {
+  display: flex;
+  align-items: center;
+  background: #1e293b;
+  padding: 20rpx;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+  position: relative;
+}
+.member-avatar { width: 100rpx; height: 100rpx; border-radius: 50rpx; margin-right: 20rpx; }
+.member-info { flex: 1; }
+.member-nickname { font-size: 30rpx; font-weight: bold; margin-bottom: 6rpx; display: block; }
+
+.member-actions { display: flex; flex-direction: column; gap: 10rpx; align-items: flex-end; }
+.action-btn { font-size: 20rpx; padding: 5rpx 15rpx; line-height: 1.5; margin: 0; width: 100rpx; text-align: center; border-radius: 8rpx; }
+.action-btn.move { background: rgba(59, 130, 246, 0.1); color: #3b82f6; border: 1rpx solid #3b82f6; }
+.action-btn.kick { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1rpx solid #ef4444; }
+
+.profile-arrow { font-size: 20rpx; color: #475569; margin-top: 5rpx; }
+
+.member-tags { display: flex; gap: 10rpx; }
+.tag { font-size: 18rpx; padding: 2rpx 10rpx; border-radius: 6rpx; }
+.role-tag { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+.role-tag.marketer { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+.gender-tag { background: rgba(236, 72, 153, 0.1); color: #ec4899; }
+
+.modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.modal-content { width: 85%; max-height: 80vh; display: flex; flex-direction: column; padding: 40rpx; }
+.modal-title { font-size: 32rpx; color: #fff; text-align: center; margin-bottom: 30rpx; font-weight: bold; }
+.table-selector { flex: 1; overflow-y: auto; margin-bottom: 30rpx; }
+.selector-item { display: flex; justify-content: space-between; padding: 25rpx; background: #0f172a; border: 1rpx solid #334155; border-radius: 12rpx; margin-bottom: 15rpx; }
+.selector-item.active { border-color: #ec4899; background: rgba(236, 72, 153, 0.1); }
+.selector-name { color: #fff; font-size: 28rpx; }
+.selector-count { color: #94a3b8; font-size: 24rpx; }
+
+.modal-btns { display: flex; gap: 20rpx; }
+.modal-btn { flex: 1; font-size: 28rpx; border-radius: 40rpx; }
+.modal-btn.cancel { background: #334155; color: #fff; }
+.modal-btn.confirm { background: #ec4899; color: #fff; }
+
+.action-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  padding: 20rpx 30rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: #0f172a;
+  border-top: 1rpx solid #334155;
+  display: flex; gap: 20rpx;
+  z-index: 100;
+}
+.join-btn {
+  flex: 2; background: #ec4899; color: white; border-radius: 50rpx; font-weight: bold;
+}
+.join-btn.leave { background: #334155; }
+.share-btn {
+  flex: 1; background: #1e293b; color: #ec4899; border: 1rpx solid #ec4899; border-radius: 50rpx; font-size: 28rpx;
+}

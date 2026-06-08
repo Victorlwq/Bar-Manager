@@ -1,0 +1,45 @@
+<wxs src="../../utils/util.wxs" module="util" />
+<view class="container">
+  <view class="header">
+    <text class="title">今日玩家管理</text>
+  </view>
+
+  <view class="player-list">
+    <view class="player-card card" wx:for="{{players}}" wx:key="id">
+      <view class="player-main">
+        <image class="player-avatar" src="{{util.getImageUrl(item.photoPath, baseUrl) || 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + item.nickname}}"></image>
+        <view class="player-info">
+          <view class="info-top">
+            <text class="nickname">{{item.nickname}}</text>
+            <text class="age">{{item.age}}岁</text>
+            <text class="gender">{{item.gender === 'MALE' ? '♂️' : '♀️'}}</text>
+          </view>
+          <view class="info-bottom">
+            <text class="status" wx:if="{{item.currentTableId}}">在台: {{item.currentTableId}}</text>
+            <text class="status inactive" wx:else>尚未入座</text>
+            <text class="marketer">营销: {{item.verifiedByMarketerId === currentUser.id ? '我' : (marketers[item.verifiedByMarketerId] || '系统')}}</text>
+          </view>
+        </view>
+        <navigator url="/pages/profile/view?id={{item.id}}" class="profile-link">资料</navigator>
+      </view>
+
+      <!-- 操作区域：仅限自己的玩家或管理员 -->
+      <view class="player-actions" wx:if="{{currentUser.role === 'ADMIN' || item.verifiedByMarketerId === currentUser.id}}">
+        <view class="move-box">
+          <picker bindchange="handleMove" data-id="{{item.id}}" range="{{tables}}" range-key="id" class="table-picker">
+            <view class="picker-inner">
+              {{item.currentTableId ? '移动至' : '分配台位'}}
+            </view>
+          </picker>
+        </view>
+        <button class="action-btn kick" wx:if="{{item.currentTableId}}" bindtap="handleKick" data-id="{{item.id}}" data-table="{{item.currentTableId}}">踢出台位</button>
+        <button class="action-btn unbind" bindtap="handleUnbind" data-id="{{item.id}}">解绑</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{players.length === 0}}">
+    <text class="empty-icon">🎫</text>
+    <text class="empty-text">今日还没有已验证入场的玩家</text>
+  </view>
+</view>

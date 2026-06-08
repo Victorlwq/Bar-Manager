@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理台位 - 喝了么</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; }
+    </style>
+</head>
+<body class="min-h-screen p-4 pb-24">
+    <div class="max-w-lg mx-auto">
+        <div class="flex items-center gap-2 mb-6">
+            <a th:href="@{/tables}" class="text-slate-400">←</a>
+            <h1 class="text-2xl font-bold text-pink-500">台位设置</h1>
+        </div>
+
+        <div th:if="${param.success}" class="bg-green-500/10 border border-green-500 text-green-500 p-3 rounded-lg mb-6 text-sm">
+            操作成功
+        </div>
+        
+        <div th:if="${param.error}" class="bg-red-500/10 border border-red-500 text-red-500 p-3 rounded-lg mb-6 text-sm">
+            <span th:if="${param.error[0] == 'limitReached'}">已达到您的每日最大台位限制</span>
+            <span th:if="${param.error[0] == 'alreadyExists'}">该台位编号在本组内已存在</span>
+            <span th:if="${param.error[0] != 'limitReached' && param.error[0] != 'alreadyExists'}">操作失败</span>
+        </div>
+
+        <!-- 快速添加 -->
+        <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 mb-8">
+            <h2 class="text-sm font-bold text-slate-400 mb-4 uppercase tracking-wider">新增台位</h2>
+            <form th:action="@{/tables/manage/add}" method="post" class="space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs text-slate-500 mb-1">台位编号 (如 A01)</label>
+                        <input type="text" name="id" required class="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg text-white text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-500 mb-1">名称 (如 豪华大卡)</label>
+                        <input type="text" name="name" required class="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg text-white text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-500 mb-1">容纳人数</label>
+                    <input type="number" name="capacity" required class="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg text-white text-sm">
+                </div>
+                <button type="submit" class="w-full py-2 bg-pink-600 rounded-lg font-bold text-sm">确认添加</button>
+            </form>
+        </div>
+
+        <!-- 台位列表 -->
+        <div class="space-y-4">
+            <h2 class="text-sm font-bold text-slate-400 mb-2 uppercase tracking-wider px-2">当前台位列表</h2>
+            <div th:each="table : ${tables}" class="bg-slate-900 p-4 rounded-2xl border border-slate-800 flex justify-between items-center">
+                <div>
+                    <div class="font-bold" th:text="${table.tableNumber + ' ' + table.name}">A01 豪华大卡</div>
+                    <div class="text-xs text-slate-500">容量: <span th:text="${table.capacity}">8</span> 人</div>
+                </div>
+                <div class="flex gap-2">
+                    <!-- 简单的修改容量表单 -->
+                    <form th:action="@{/tables/manage/update}" method="post" class="flex items-center gap-1">
+                        <input type="hidden" name="id" th:value="${table.id}">
+                        <input type="number" name="capacity" th:value="${table.capacity}" class="w-12 px-2 py-1 bg-slate-800 border border-slate-700 rounded text-xs text-white">
+                        <button type="submit" class="text-xs bg-slate-700 px-2 py-1 rounded">更</button>
+                    </form>
+                    <a th:href="@{/tables/manage/delete(id=${table.id})}" class="text-xs bg-red-900/30 text-red-500 px-2 py-1 rounded border border-red-500/20">删</a>
+                </div>
+            </div>
+            <div th:if="${#lists.isEmpty(tables)}" class="text-center py-10 text-slate-500 text-sm">
+                暂无台位，请添加
+            </div>
+        </div>
+
+        <div class="mt-8 border-t border-slate-800 pt-6">
+            <a th:href="@{/tables/manage/reset}" class="block w-full py-3 bg-red-600/10 text-red-500 border border-red-500/30 rounded-lg font-bold text-center text-sm" onclick="return confirm('确定要清空并重置默认台位吗？')">
+                重置今日台位
+            </a>
+        </div>
+    </div>
+</body>
+</html>

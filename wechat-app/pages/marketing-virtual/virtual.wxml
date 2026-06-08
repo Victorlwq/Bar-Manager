@@ -1,0 +1,78 @@
+<wxs src="../../utils/util.wxs" module="util" />
+<view class="container">
+  <view class="header">
+    <text class="title">虚拟客户管理</text>
+    <button class="add-btn" bindtap="toggleForm">{{showForm ? '取消' : '+ 新增'}}</button>
+  </view>
+
+  <view class="form-card card" wx:if="{{showForm}}">
+    <view class="avatar-row" bindtap="uploadAvatar">
+      <image class="avatar-preview" src="{{util.getImageUrl(newCustomer.photoPath, baseUrl) || 'https://api.dicebear.com/7.x/avataaars/svg?seed=new'}}"></image>
+      <text class="upload-tip">点击上传头像</text>
+    </view>
+    <view class="input-item">
+      <text class="label">昵称</text>
+      <input class="input" placeholder="设置昵称" data-field="nickname" bindinput="inputChange" value="{{newCustomer.nickname}}" />
+    </view>
+    <view class="input-item">
+      <text class="label">年龄</text>
+      <input class="input" type="number" placeholder="设置年龄" data-field="age" bindinput="inputChange" value="{{newCustomer.age}}" />
+    </view>
+    <view class="input-item">
+      <text class="label">性别</text>
+      <radio-group class="radio-group" data-field="gender" bindchange="inputChange">
+        <label class="radio-label"><radio value="MALE" checked="{{newCustomer.gender === 'MALE'}}" color="#ec4899" />帅哥</label>
+        <label class="radio-label"><radio value="FEMALE" checked="{{newCustomer.gender === 'FEMALE'}}" color="#ec4899" />美女</label>
+      </radio-group>
+    </view>
+    <button class="submit-btn btn-primary" bindtap="handleCreate">立即创建</button>
+  </view>
+
+  <view class="customer-list">
+    <view class="player-card card" wx:for="{{virtualCustomers}}" wx:key="id">
+      <view class="player-main" bindtap="goToProfile" data-id="{{item.id}}">
+        <image class="player-avatar" src="{{util.getImageUrl(item.photoPath, baseUrl) || 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + item.nickname}}"></image>
+        <view class="player-info">
+          <view class="info-top">
+            <text class="nickname">{{item.nickname}}</text>
+            <text class="tag-gender {{item.gender}}">{{item.gender === 'MALE' ? '♂️' : '♀️'}}</text>
+            <text class="tag-age">{{item.age}}岁</text>
+          </view>
+          <view class="info-bottom">
+            <text class="status-badge {{item.currentTableId ? 'active' : 'idle'}}">
+              {{item.currentTableId ? '📍 ' + item.currentTableId + '号桌' : '💤 空闲中'}}
+            </text>
+          </view>
+        </view>
+        <view class="action-column">
+          <button class="mini-btn move" bindtap="showMoveModal" data-user="{{item}}">入座</button>
+          <button class="mini-btn delete" bindtap="handleDelete" data-id="{{item.id}}">删除</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 虚拟客户入座弹窗 -->
+  <view class="modal" wx:if="{{showMoveModal}}">
+    <view class="modal-content card">
+      <text class="modal-title">为 {{movingUser.nickname}} 选择台位</text>
+      <scroll-view scroll-y class="table-selector">
+        <view class="selector-item {{selectedTableId === item.id ? 'active' : ''}}" 
+              wx:for="{{allTables}}" wx:key="id" 
+              bindtap="selectTable" data-id="{{item.id}}">
+          <text class="selector-name">{{item.id}} {{item.name}}</text>
+          <text class="selector-count">{{item.occupantUserIds.length}}/{{item.capacity}}</text>
+        </view>
+      </scroll-view>
+      <view class="modal-btns">
+        <button class="modal-btn cancel" bindtap="hideMoveModal">取消</button>
+        <button class="modal-btn confirm" bindtap="handleMove">确定入座</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{virtualCustomers.length === 0 && !showForm}}">
+    <text class="empty-icon">🤖</text>
+    <text class="empty-text">暂无虚拟客户</text>
+  </view>
+</view>

@@ -1,0 +1,39 @@
+.container { padding: 30rpx; background: #0f172a; min-height: 100vh; }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40rpx; }
+.title { font-size: 40rpx; font-weight: bold; color: #fff; }
+.add-btn { font-size: 24rpx; background: #ec4899; color: #fff; padding: 10rpx 30rpx; border-radius: 40rpx; margin: 0; }
+
+.form-card { padding: 40rpx; margin-bottom: 40rpx; }
+.avatar-row { display: flex; flex-direction: column; align-items: center; margin-bottom: 30rpx; }
+.avatar-preview { width: 140rpx; height: 140rpx; border-radius: 70rpx; border: 4rpx solid #ec4899; margin-bottom: 10rpx; }
+.upload-tip { font-size: 20rpx; color: #94a3b8; }
+
+.input-item { margin-bottom: 25rpx; }
+.label { font-size: 24rpx; color: #94a3b8; margin-bottom: 10rpx; display: block; }
+.input { background: #0f172a; border: 1rpx solid #334155; border-radius: 12rpx; padding: 20rpx; color: #fff; font-size: 28rpx; }
+.radio-group { display: flex; gap: 40rpx; padding: 10rpx 0; }
+.radio-label { color: #fff; font-size: 28rpx; }
+
+.player-card { padding: 25rpx; margin-bottom: 20rpx; }
+.player-main { display: flex; align-items: center; }
+.player-avatar { width: 100rpx; height: 100rpx; border-radius: 50rpx; margin-right: 25rpx; }
+.player-info { flex: 1; }
+.info-top { display: flex; align-items: center; gap: 15rpx; margin-bottom: 10rpx; }
+.nickname { color: #fff; font-size: 30rpx; font-weight: bold; }
+.tag-gender { font-size: 20rpx; padding: 2rpx 10rpx; border-radius: 6rpx; }
+.tag-gender.MALE { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+.tag-gender.FEMALE { background: rgba(236, 72, 153, 0.1); color: #ec4899; }
+.tag-age { font-size: 20rpx; color: #64748b; }
+
+.status-badge { font-size: 22rpx; padding: 4rpx 16rpx; border-radius: 40rpx; }
+.status-badge.idle { background: rgba(71, 85, 105, 0.2); color: #94a3b8; }
+.status-badge.active { background: rgba(236, 72, 153, 0.1); color: #ec4899; }
+
+.action-column { display: flex; flex-direction: column; gap: 10rpx; }
+.mini-btn { font-size: 20rpx; padding: 6rpx 20rpx; line-height: 1.5; margin: 0; min-width: 100rpx; border-radius: 8rpx; }
+.mini-btn.move { background: rgba(59, 130, 246, 0.1); color: #3b82f6; border: 1rpx solid #3b82f6; }
+.mini-btn.delete { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1rpx solid #ef4444; }
+
+.empty-state { text-align: center; padding: 100rpx 0; }
+.empty-icon { font-size: 80rpx; display: block; filter: grayscale(1); }
+.empty-text { color: #475569; font-size: 28rpx; }

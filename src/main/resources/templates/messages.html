@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的消息 - 喝了么</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; }
+    </style>
+</head>
+<body class="min-h-screen p-4 pb-20">
+    <div class="max-w-lg mx-auto">
+        <div class="flex items-center gap-2 mb-6">
+            <a th:href="@{/home}" class="text-slate-400">←</a>
+            <h1 class="text-2xl font-bold text-pink-500">我的消息</h1>
+        </div>
+
+        <div class="space-y-4">
+            <div th:each="msg : ${messages}" 
+                 class="bg-slate-900 rounded-2xl p-4 border border-slate-800 flex gap-4 items-start hover:border-pink-500/30 transition-colors">
+                <div class="w-12 h-12 bg-slate-800 rounded-xl flex items-center justify-center text-2xl shrink-0" th:text="${msg.icon != null ? msg.icon : '💬'}">
+                    🍻
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex justify-between items-start mb-1">
+                        <span class="text-xs font-bold text-slate-500" th:text="${msg.senderNickname}">系统</span>
+                        <span class="text-[10px] text-slate-600" th:text="${#dates.format(new java.util.Date(msg.timestamp), 'MM-dd HH:mm')}">10-24 14:30</span>
+                    </div>
+                    <p class="text-sm text-slate-200 leading-relaxed" th:text="${msg.content}">您已成功加入台位 A01。</p>
+                </div>
+            </div>
+
+            <div th:if="${#lists.isEmpty(messages)}" class="text-center py-20 bg-slate-900/50 rounded-2xl border border-dashed border-slate-800">
+                <div class="text-4xl mb-4">📭</div>
+                <p class="text-slate-500 text-sm">暂无新消息</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="fixed bottom-0 left-0 right-0 bg-slate-900 border-t border-slate-800 p-2 flex justify-around items-center z-50">
+        <a th:href="@{/home}" class="flex flex-col items-center text-slate-500">
+            <span class="text-xl">🏠</span>
+            <span class="text-xs">首页</span>
+        </a>
+        <a th:href="@{/tables}" class="flex flex-col items-center text-slate-500">
+            <span class="text-xl">📊</span>
+            <span class="text-xs">台位</span>
+        </a>
+        <a th:href="@{/messages}" class="flex flex-col items-center text-pink-500">
+            <span class="text-xl">🔔</span>
+            <span class="text-xs">消息</span>
+        </a>
+        <a th:href="@{/my-profile}" class="flex flex-col items-center text-slate-500">
+            <span class="text-xl">👤</span>
+            <span class="text-xs">我的</span>
+        </a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<wxs src="../../utils/util.wxs" module="util" />
+<view class="container">
+  <view class="header">
+    <text class="title">营销工作台</text>
+    <view class="group-badge" wx:if="{{group.id}}">
+      <text class="group-name">{{group.name}}</text>
+      <text class="group-code">组码: {{group.code}}</text>
+    </view>
+  </view>
+
+  <view class="main-card card">
+    <text class="tip">生成一次性入场验证码</text>
+    <view class="code-display" wx:if="{{code}}">
+      <text class="code-label">入场码</text>
+      <text class="code-text">{{code}}</text>
+      <text class="code-tip">5分钟内有效</text>
+    </view>
+    <button class="gen-btn btn-primary" bindtap="generateCode">生成新验证码</button>
+  </view>
+
+  <view class="menu-grid">
+    <navigator url="/pages/marketing-players/players" class="menu-item card">
+      <text class="menu-icon">👥</text>
+      <text class="menu-text">今日玩家</text>
+    </navigator>
+    <navigator url="/pages/marketing-virtual/virtual" class="menu-item card">
+      <text class="menu-icon">🤖</text>
+      <text class="menu-text">虚拟客户</text>
+    </navigator>
+    <navigator url="/pages/marketing-performance/performance" class="menu-item card">
+      <text class="menu-icon">📈</text>
+      <text class="menu-text">业绩报表</text>
+    </navigator>
+    <navigator url="/pages/marketing-verify/verify" class="menu-item card">
+      <text class="menu-icon">✅</text>
+      <text class="menu-text">码核销</text>
+    </navigator>
+    <navigator url="/pages/tables/list" class="menu-item card">
+      <text class="menu-icon">📊</text>
+      <text class="menu-text">台位状态</text>
+    </navigator>
+    <navigator url="/pages/tables/manage" class="menu-item card">
+      <text class="menu-icon">⚙️</text>
+      <text class="menu-text">台位管理</text>
+    </navigator>
+  </view>
+
+  <view class="team-section card">
+    <text class="section-title">同组营销成员</text>
+    <view class="team-grid">
+      <view class="team-member" wx:for="{{groupMarketers}}" wx:key="id" bindtap="goToProfile" data-id="{{item.id}}">
+        <image class="member-avatar {{item.id === marketer.id ? 'me' : ''}}" src="{{util.getImageUrl(item.photoPath, baseUrl) || 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + item.nickname}}"></image>
+        <text class="member-name">{{item.nickname}}</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,12 @@
+.container { padding: 40rpx; background: #0f172a; min-height: 100vh; }
+.header { margin-bottom: 60rpx; }
+.title { font-size: 44rpx; font-weight: bold; color: #ec4899; display: block; margin-bottom: 20rpx; }
+.subtitle { font-size: 26rpx; color: #94a3b8; }
+
+.verify-card { padding: 50rpx 40rpx; text-align: center; }
+.code-input { background: #0f172a; border: 2rpx solid #334155; height: 120rpx; border-radius: 20rpx; margin-bottom: 40rpx; font-size: 48rpx; color: #fff; letter-spacing: 10rpx; }
+.verify-btn { height: 100rpx; line-height: 100rpx; font-size: 32rpx; font-weight: bold; width: 100%; border-radius: 50rpx; }
+
+.tip-section { margin-top: 60rpx; }
+.tip-title { font-size: 28rpx; color: #ec4899; font-weight: bold; display: block; margin-bottom: 20rpx; }
+.tip-content { font-size: 24rpx; color: #64748b; display: block; line-height: 1.8; }

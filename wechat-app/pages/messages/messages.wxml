@@ -1,0 +1,18 @@
+<view class="container">
+  <view class="header">
+    <text class="title">消息通知中心</text>
+  </view>
+
+  <view class="message-list">
+    <view class="message-item card {{item.read ? '' : 'unread'}}" wx:for="{{messages}}" wx:key="id">
+      <view class="message-header">
+        <text class="message-sender">{{item.senderNickname || '系统'}}</text>
+        <text class="message-time">{{item.timestamp}}</text>
+      </view>
+      <text class="message-content">{{item.content}}</text>
+    </view>
+    <view class="empty-state" wx:if="{{messages.length === 0}}">
+      <text>暂无消息记录</text>
+    </view>
+  </view>
+</view>
